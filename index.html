@@ -1,23 +1,2107 @@
-insert into storage.buckets (id, name, public)
-values ('avatars', 'avatars', true)
-on conflict (id) do nothing;
+&lt;!DOCTYPE html&gt;
 
-drop policy if exists "Profil fotograflari okuma" on storage.objects;
-create policy "Profil fotograflari okuma"
-  on storage.objects for select
-  using (bucket_id = 'avatars');
+&lt;html lang=&quot;tr&quot;&gt;
 
-drop policy if exists "Kendi fotografini yukleme" on storage.objects;
-create policy "Kendi fotografini yukleme"
-  on storage.objects for insert to authenticated
-  with check (bucket_id = 'avatars' and (storage.foldername(name))[1] = auth.uid()::text);
+&lt;head&gt;
 
-drop policy if exists "Kendi fotografini guncelleme" on storage.objects;
-create policy "Kendi fotografini guncelleme"
-  on storage.objects for update to authenticated
-  using (bucket_id = 'avatars' and (storage.foldername(name))[1] = auth.uid()::text);
+  &lt;meta charset=&quot;UTF-8&quot; /&gt;
 
-drop policy if exists "Kendi fotografini silme" on storage.objects;
-create policy "Kendi fotografini silme"
-  on storage.objects for delete to authenticated
-  using (bucket_id = 'avatars' and (storage.foldername(name))[1] = auth.uid()::text);
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot; /&gt;
+
+  &lt;title&gt;MİM Turizm MTAL Mezun Ağı (1994)&lt;/title&gt;
+
+  &lt;script src=&quot;https://cdn.tailwindcss.com&quot;&gt;&lt;/script&gt;
+
+  &lt;script src=&quot;https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2&quot;&gt;&lt;/script&gt;
+
+  &lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;&gt;
+
+  &lt;link href=&quot;https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+
+  &lt;style&gt;
+
+    body { font-family: &#39;Inter&#39;, system-ui, -apple-system, sans-serif; }
+
+    .tab-active { background-color: #0f766e; color: #ffffff; }
+
+    .fade-in { animation: fadeIn 0.2s ease-in-out; }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  &lt;/style&gt;
+
+&lt;/head&gt;
+
+&lt;body class=&quot;bg-slate-50 text-slate-800 min-h-screen flex flex-col&quot;&gt;
+
+
+
+  &lt;!-- ÜST AYAR: BURAYA SUPABASE BİLGİLERİNİZİ YAPIŞTIRIN --&gt;
+
+  &lt;script&gt;
+
+    const SUPABASE_URL = &quot;https://xnzuoyewqywvndfzscgh.supabase.co&quot;;
+
+    const SUPABASE_ANON_KEY = &quot;sb_publishable_4wAprf3f03ETnOCmp-THww_35V_2jZ8&quot;;
+
+  &lt;/script&gt;
+
+
+
+  &lt;!-- Yapılandırma Eksik Uyarısı --&gt;
+
+  &lt;div id=&quot;config-warning&quot; class=&quot;hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4&quot;&gt;
+
+    &lt;div class=&quot;bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200&quot;&gt;
+
+      &lt;h2 class=&quot;text-xl font-bold text-slate-900 mb-2&quot;&gt;Supabase Bağlantısı Bekleniyor&lt;/h2&gt;
+
+      &lt;p class=&quot;text-sm text-slate-600 mb-4 leading-relaxed&quot;&gt;
+
+        Bu dosya hazır! Çalışması için &lt;code&gt;index.html&lt;/code&gt; dosyasını bir metin editörüyle (Not Defteri gibi) açıp en üstteki iki satıra Supabase bilgilerinizi yapıştırmanız gerekiyor:
+
+      &lt;/p&gt;
+
+      &lt;div class=&quot;bg-slate-900 text-teal-300 text-xs rounded-xl p-4 font-mono overflow-x-auto mb-4&quot;&gt;
+
+        const SUPABASE_URL = &quot;https://xxxxx.supabase.co&quot;;&lt;br/&gt;
+
+        const SUPABASE_ANON_KEY = &quot;eyJ... veya sb_publishable_...&quot;;
+
+      &lt;/div&gt;
+
+      &lt;p class=&quot;text-xs text-slate-500&quot;&gt;
+
+        Bu bilgileri Supabase panelinde &lt;strong&gt;Project Settings → API&lt;/strong&gt; (veya üstteki &lt;strong&gt;Connect&lt;/strong&gt;) bölümünden alabilirsiniz. Gizli (&lt;code&gt;service_role&lt;/code&gt; / &lt;code&gt;secret&lt;/code&gt;) anahtarını &lt;strong&gt;kullanmayın&lt;/strong&gt;.
+
+      &lt;/p&gt;
+
+    &lt;/div&gt;
+
+  &lt;/div&gt;
+
+
+
+  &lt;!-- Üst Menü (Header) --&gt;
+
+  &lt;header class=&quot;bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm&quot;&gt;
+
+    &lt;div class=&quot;max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3&quot;&gt;
+
+      &lt;div class=&quot;flex items-center gap-3 cursor-pointer&quot; onclick=&quot;switchView(&#39;directory&#39;)&quot;&gt;
+
+        &lt;div class=&quot;w-10 h-10 rounded-xl bg-gradient-to-br from-teal-700 to-teal-500 text-white flex items-center justify-center font-extrabold text-sm shadow&quot;&gt;
+
+          1994
+
+        &lt;/div&gt;
+
+        &lt;div&gt;
+
+          &lt;h1 class=&quot;font-bold text-slate-900 text-sm sm:text-base leading-tight&quot;&gt;
+
+            Mehmet İhsan Mermerci Turizm MTAL
+
+          &lt;/h1&gt;
+
+          &lt;p class=&quot;text-xs text-slate-500&quot;&gt;Zeytinburnu · Mezun Takip ve Forum Ağı&lt;/p&gt;
+
+        &lt;/div&gt;
+
+      &lt;/div&gt;
+
+
+
+      <!-- Giriş yapmış menü -->
+
+      <nav id="main-nav" class="hidden flex items-center gap-1.5 flex-wrap">
+
+        <button data-view="directory" onclick="switchView('directory')" class="nav-btn px-3 py-1.5 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100 transition">Mezunlar</button>
+
+        <button data-view="forum" onclick="switchView('forum')" class="nav-btn px-3 py-1.5 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100 transition">Forum</button>
+
+        <button data-view="profile" onclick="switchView('profile')" class="nav-btn px-3 py-1.5 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100 transition">Profilim</button>
+
+        <button id="admin-nav-btn" data-view="admin" onclick="switchView('admin')" class="hidden nav-btn px-3 py-1.5 rounded-lg text-sm font-medium text-amber-700 bg-amber-50 hover:bg-amber-100 transition">
+
+          Onay Paneli <span id="pending-badge" class="hidden ml-1 px-1.5 py-0.5 text-xs rounded-full bg-amber-600 text-white">0</span>
+
+        </button>
+
+        <button onclick="handleLogout()" class="ml-1 px-3 py-1.5 rounded-lg text-sm font-medium text-rose-600 hover:bg-rose-50 transition">Çıkış</button>
+
+      </nav>
+
+    </div>
+
+  &lt;/header&gt;
+
+
+
+  &lt;!-- Bildirim Kutusu --&gt;
+
+  &lt;div id=&quot;toast&quot; class=&quot;hidden fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl shadow-lg text-sm font-medium text-white max-w-sm&quot;&gt;&lt;/div&gt;
+
+
+
+  &lt;!-- Ana İçerik --&gt;
+
+  &lt;main class=&quot;flex-1 max-w-6xl w-full mx-auto px-4 py-6&quot;&gt;
+
+
+
+    <!-- 1. GİRİŞ / KAYIT EKRANI -->
+
+    <section id="view-auth" class="max-w-xl mx-auto fade-in">
+
+      <div class="text-center mb-6">
+
+        <span class="inline-block px-3 py-1 rounded-full bg-teal-50 text-teal-700 text-xs font-semibold mb-3 border border-teal-100">
+
+          1994'ten Bugüne Tüm Mezunlar
+
+        </span>
+
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">Mezun Ağına Hoş Geldiniz</h2>
+
+        <p class="text-sm text-slate-600">
+
+          Bölüm ve alan arkadaşlarınıza ulaşın, deneyim paylaşın ve mezun forumuna katılın.
+
+        </p>
+
+      </div>
+
+
+
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+
+        <div class="grid grid-cols-2 border-b border-slate-200">
+
+          <button id="auth-tab-login" onclick="setAuthTab('login')" class="py-3 text-sm font-semibold tab-active transition">Giriş Yap</button>
+
+          <button id="auth-tab-register" onclick="setAuthTab('register')" class="py-3 text-sm font-semibold text-slate-600 hover:bg-slate-50 transition">Kayıt Ol</button>
+
+        </div>
+
+
+
+        <!-- Giriş Formu -->
+
+        <form id="login-form" onsubmit="handleLogin(event)" class="p-6 space-y-4">
+
+          <div>
+
+            <label class="block text-sm font-medium text-slate-700 mb-1">E-posta Adresi</label>
+
+            <input type="email" id="login-email" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none text-sm" placeholder="ornek@gmail.com" />
+
+          </div>
+
+          <div>
+
+            <label class="block text-sm font-medium text-slate-700 mb-1">Şifre</label>
+
+            <input type="password" id="login-password" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none text-sm" placeholder="••••••••" />
+
+          </div>
+
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-semibold text-sm transition shadow-sm">
+
+            Giriş Yap
+
+          </button>
+
+        </form>
+
+
+
+        <!-- Kayıt Formu -->
+
+        <form id="register-form" onsubmit="handleRegister(event)" class="hidden p-6 space-y-4">
+
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-800">
+
+            Güvenlik için yeni kayıtlar <strong>yönetici onayından</strong> sonra rehber ve foruma erişebilir.
+
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+            <div>
+
+              <label class="block text-sm font-medium text-slate-700 mb-1">Ad Soyad *</label>
+
+              <input type="text" id="reg-name" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-teal-500 outline-none" />
+
+            </div>
+
+            <div>
+
+              <label class="block text-sm font-medium text-slate-700 mb-1">Mezuniyet Yılı *</label>
+
+              <input type="number" id="reg-year" min="1994" max="2035" required placeholder="Örn: 2005" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-teal-500 outline-none" />
+
+            </div>
+
+          </div>
+
+
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+            <div>
+
+              <label class="block text-sm font-medium text-slate-700 mb-1">Bölüm *</label>
+
+              <select id="reg-dept" required onchange="populateBranchSelect('reg-dept', 'reg-branch', false)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-teal-500 outline-none"></select>
+
+            </div>
+
+            <div>
+
+              <label class="block text-sm font-medium text-slate-700 mb-1">Alan / Dal *</label>
+
+              <select id="reg-branch" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-teal-500 outline-none"></select>
+
+            </div>
+
+          </div>
+
+
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+            <div>
+
+              <label class="block text-sm font-medium text-slate-700 mb-1">E-posta (Giriş için) *</label>
+
+              <input type="email" id="reg-email" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-teal-500 outline-none" />
+
+            </div>
+
+            <div>
+
+              <label class="block text-sm font-medium text-slate-700 mb-1">Şifre (En az 6 karakter) *</label>
+
+              <input type="password" id="reg-password" minlength="6" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-teal-500 outline-none" />
+
+            </div>
+
+          </div>
+
+
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+            <div>
+
+              <label class="block text-sm font-medium text-slate-700 mb-1">Telefon (Sadece yönetici görür) *</label>
+
+              <input type="tel" id="reg-phone" required placeholder="05xx xxx xx xx" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-teal-500 outline-none" />
+
+            </div>
+
+            <div>
+
+              <label class="block text-sm font-medium text-slate-700 mb-1">İletişim Telefonu (Opsiyonel)</label>
+
+              <input type="tel" id="reg-contact-phone" placeholder="Diğer mezunlar için" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-teal-500 outline-none" />
+
+            </div>
+
+          </div>
+
+
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+
+            <div>
+
+              <label class="block text-sm font-medium text-slate-700 mb-1">Meslek</label>
+
+              <input type="text" id="reg-job" placeholder="Örn: Baş Aşçı" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-teal-500 outline-none" />
+
+            </div>
+
+            <div>
+
+              <label class="block text-sm font-medium text-slate-700 mb-1">Çalıştığı Firma</label>
+
+              <input type="text" id="reg-company" placeholder="Örn: Hilton" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-teal-500 outline-none" />
+
+            </div>
+
+            <div>
+
+              <label class="block text-sm font-medium text-slate-700 mb-1">Çalıştığı Şehir</label>
+
+              <input type="text" id="reg-city" placeholder="Örn: İstanbul" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-teal-500 outline-none" />
+
+            </div>
+
+          </div>
+
+
+
+          <div>
+
+            <label class="block text-sm font-medium text-slate-700 mb-1">Kısa Biyografi</label>
+
+            <textarea id="reg-bio" rows="2" placeholder="Kendinizden kısaca bahsedin..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-teal-500 outline-none"></textarea>
+
+          </div>
+
+
+
+          <label class="flex items-start gap-2.5 text-xs text-slate-600 cursor-pointer">
+
+            <input type="checkbox" id="reg-show-contact" class="mt-0.5 rounded border-slate-300 text-teal-700 focus:ring-teal-500" />
+
+            <span>İletişim telefonum ve e-posta adresim diğer onaylı mezunlar tarafından görülebilsin.</span>
+
+          </label>
+
+
+
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-semibold text-sm transition shadow-sm">
+
+            Kayıt Ol ve Onaya Gönder
+
+          </button>
+
+        </form>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- 2. ONAY BEKLİYOR EKRANI -->
+
+    <section id="view-pending" class="hidden max-w-lg mx-auto bg-white rounded-2xl border border-amber-200 shadow-sm p-8 text-center fade-in">
+
+      <div class="w-14 h-14 mx-auto rounded-full bg-amber-100 text-amber-700 flex items-center justify-center text-2xl mb-4">⏳</div>
+
+      <h2 class="text-xl font-bold text-slate-900 mb-2">Üyeliğiniz Onay Bekliyor</h2>
+
+      <p class="text-sm text-slate-600 leading-relaxed mb-5">
+
+        Kaydınız başarıyla alındı. Yönetici okul mezuniyetinizi onayladığında mezun rehberine ve foruma tam erişim açılacaktır.
+
+      </p>
+
+      <div class="flex justify-center gap-3">
+
+        <button onclick="switchView('profile')" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium transition">Profilimi Düzenle</button>
+
+        <button onclick="handleLogout()" class="px-4 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-sm font-medium transition">Çıkış Yap</button>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- 3. MEZUNLAR REHBERİ -->
+
+    <section id="view-directory" class="hidden fade-in space-y-5">
+
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+
+        <div>
+
+          <h2 class="text-2xl font-bold text-slate-900">Mezun Rehberi</h2>
+
+          <p class="text-sm text-slate-500">Bölüm, alan veya mezuniyet yılına göre mezun arkadaşlarını bulun.</p>
+
+        </div>
+
+        <span id="dir-count" class="text-xs font-semibold px-3 py-1 rounded-full bg-teal-50 text-teal-700 border border-teal-100">0 mezun</span>
+
+      </div>
+
+
+
+      <!-- Filtreler -->
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 shadow-sm">
+
+        <input id="filter-search" oninput="renderDirectory()" type="text" placeholder="İsim, meslek, firma, şehir..." class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-teal-500 outline-none" />
+
+        <select id="filter-dept" onchange="populateBranchSelect('filter-dept', 'filter-branch', true); renderDirectory()" class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-teal-500 outline-none"></select>
+
+        <select id="filter-branch" onchange="renderDirectory()" class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-teal-500 outline-none"></select>
+
+        <input id="filter-year" oninput="renderDirectory()" type="number" min="1994" max="2035" placeholder="Mezuniyet yılı (tümü)" class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-teal-500 outline-none" />
+
+      </div>
+
+
+
+      <div id="directory-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+    </section>
+
+
+
+    <!-- 4. FORUM -->
+
+    <section id="view-forum" class="hidden fade-in space-y-5">
+
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+
+        <div>
+
+          <h2 class="text-2xl font-bold text-slate-900">Mezun Forumu</h2>
+
+          <p class="text-sm text-slate-500">İş ilanları, buluşmalar, bölüm sohbetleri ve sektörel paylaşımlar.</p>
+
+        </div>
+
+        <button onclick="openNewTopicModal()" class="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-semibold shadow-sm transition">
+
+          + Yeni Konu Aç
+
+        </button>
+
+      </div>
+
+
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 grid grid-cols-1 sm:grid-cols-2 gap-3 shadow-sm">
+
+        <select id="forum-filter-dept" onchange="populateBranchSelect('forum-filter-dept', 'forum-filter-branch', true); renderForum()" class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-teal-500 outline-none"></select>
+
+        <select id="forum-filter-branch" onchange="renderForum()" class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-teal-500 outline-none"></select>
+
+      </div>
+
+
+
+      <div id="forum-list" class="space-y-3"></div>
+
+    </section>
+
+
+
+    <!-- 5. PROFİLİM -->
+
+    <section id="view-profile" class="hidden max-w-2xl mx-auto fade-in">
+
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+
+        <h2 class="text-xl font-bold text-slate-900 mb-1">Profil Bilgilerim</h2>
+
+        <p class="text-sm text-slate-500 mb-5">Bilgilerinizi güncel tutarak mezun arkadaşlarınızın sizi bulmasını kolaylaştırın.</p>
+
+
+
+        <form onsubmit="handleUpdateProfile(event)" class="space-y-4">
+
+          <!-- Profil Fotoğrafı Yükleme -->
+
+          <div class="flex flex-col sm:flex-row items-center gap-4 p-4 rounded-xl bg-slate-50 border border-slate-200">
+
+            <div id="prof-avatar-preview" class="w-20 h-20 rounded-2xl bg-teal-100 text-teal-700 font-bold text-2xl flex items-center justify-center overflow-hidden shrink-0 border border-slate-200">
+
+              ?
+
+            </div>
+
+            <div class="flex-1 text-center sm:text-left">
+
+              <p class="text-sm font-semibold text-slate-800">Profil Fotoğrafı</p>
+
+              <p class="text-xs text-slate-500 mb-2">JPG, PNG veya WebP formatında (en fazla 2 MB)</p>
+
+              <div class="flex flex-wrap justify-center sm:justify-start gap-2">
+
+                <label class="cursor-pointer inline-block px-3.5 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold transition">
+
+                  Fotoğraf Seç
+
+                  <input type="file" id="prof-avatar-input" accept="image/png,image/jpeg,image/webp" onchange="handleAvatarUpload(event)" class="hidden" />
+
+                </label>
+
+                <button type="button" id="prof-avatar-remove" onclick="handleAvatarRemove()" class="hidden px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-rose-50 hover:text-rose-700 text-slate-600 text-xs font-medium transition">
+
+                  Kaldır
+
+                </button>
+
+              </div>
+
+              <p id="prof-avatar-status" class="text-xs text-teal-700 mt-1.5 hidden"></p>
+
+            </div>
+
+          </div>
+
+
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+            <div>
+
+              <label class="block text-sm font-medium text-slate-700 mb-1">Ad Soyad *</label>
+
+              <input type="text" id="prof-name" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+
+            </div>
+
+            <div>
+
+              <label class="block text-sm font-medium text-slate-700 mb-1">Mezuniyet Yılı *</label>
+
+              <input type="number" id="prof-year" min="1994" max="2035" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+
+            </div>
+
+          </div>
+
+
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+            <div>
+
+              <label class="block text-sm font-medium text-slate-700 mb-1">Bölüm *</label>
+
+              <select id="prof-dept" required onchange="populateBranchSelect('prof-dept', 'prof-branch', false)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white"></select>
+
+            </div>
+
+            <div>
+
+              <label class="block text-sm font-medium text-slate-700 mb-1">Alan / Dal *</label>
+
+              <select id="prof-branch" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white"></select>
+
+            </div>
+
+          </div>
+
+
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+
+            <div>
+
+              <label class="block text-sm font-medium text-slate-700 mb-1">Meslek</label>
+
+              <input type="text" id="prof-job" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+
+            </div>
+
+            <div>
+
+              <label class="block text-sm font-medium text-slate-700 mb-1">Çalıştığı Firma</label>
+
+              <input type="text" id="prof-company" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+
+            </div>
+
+            <div>
+
+              <label class="block text-sm font-medium text-slate-700 mb-1">Çalıştığı Şehir</label>
+
+              <input type="text" id="prof-city" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+
+            </div>
+
+          </div>
+
+
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+
+            <div>
+
+              <label class="block text-sm font-medium text-slate-700 mb-1">Telefon (Gizli)</label>
+
+              <input type="tel" id="prof-phone" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+
+            </div>
+
+            <div>
+
+              <label class="block text-sm font-medium text-slate-700 mb-1">İletişim Telefonu</label>
+
+              <input type="tel" id="prof-contact-phone" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+
+            </div>
+
+            <div>
+
+              <label class="block text-sm font-medium text-slate-700 mb-1">Mail Adresi</label>
+
+              <input type="email" id="prof-email" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+
+            </div>
+
+          </div>
+
+
+
+          <div>
+
+            <label class="block text-sm font-medium text-slate-700 mb-1">Biyografi</label>
+
+            <textarea id="prof-bio" rows="3" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+
+          </div>
+
+
+
+          <label class="flex items-start gap-2.5 text-xs text-slate-600 cursor-pointer">
+
+            <input type="checkbox" id="prof-show-contact" class="mt-0.5 rounded border-slate-300 text-teal-700" />
+
+            <span>İletişim telefonum ve mail adresim diğer onaylı mezunlar tarafından görüntülensin.</span>
+
+          </label>
+
+
+
+          <button type="submit" class="px-6 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-semibold transition shadow-sm">
+
+            Değişiklikleri Kaydet
+
+          </button>
+
+        </form>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- 6. YÖNETİCİ ONAY PANELİ -->
+
+    <section id="view-admin" class="hidden fade-in space-y-5">
+
+      <div>
+
+        <h2 class="text-2xl font-bold text-slate-900">Yönetici Onay Paneli</h2>
+
+        <p class="text-sm text-slate-500">Yeni üye başvurularını inceleyin ve onaylayın. Özel telefon numaraları burada görünür.</p>
+
+      </div>
+
+
+
+      <div class="space-y-3">
+
+        <h3 class="text-sm font-bold text-amber-700 uppercase tracking-wide">Onay Bekleyen Başvurular</h3>
+
+        <div id="admin-pending-list" class="space-y-3"></div>
+
+      </div>
+
+
+
+      <div class="space-y-3 pt-4 border-t border-slate-200">
+
+        <h3 class="text-sm font-bold text-teal-700 uppercase tracking-wide">Onaylı Mezunlar</h3>
+
+        <div id="admin-approved-list" class="space-y-2"></div>
+
+      </div>
+
+    </section>
+
+
+
+  &lt;/main&gt;
+
+
+
+  &lt;!-- Alt Bilgi --&gt;
+
+  &lt;footer class=&quot;border-t border-slate-200 bg-white py-4 text-center text-xs text-slate-500&quot;&gt;
+
+    Zeytinburnu Mehmet İhsan Mermerci Turizm Mesleki ve Teknik Anadolu Lisesi · 1994 Mezun Ağı
+
+  &lt;/footer&gt;
+
+
+
+  &lt;!-- MODAL: Mezun Profil Detayı --&gt;
+
+  &lt;div id=&quot;profile-modal&quot; class=&quot;hidden fixed inset-0 z-40 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4&quot; onclick=&quot;if(event.target===this) closeModal(&#39;profile-modal&#39;)&quot;&gt;
+
+    &lt;div id=&quot;profile-modal-content&quot; class=&quot;bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto&quot;&gt;&lt;/div&gt;
+
+  &lt;/div&gt;
+
+
+
+  &lt;!-- MODAL: Yeni Forum Konusu --&gt;
+
+  &lt;div id=&quot;new-topic-modal&quot; class=&quot;hidden fixed inset-0 z-40 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4&quot; onclick=&quot;if(event.target===this) closeModal(&#39;new-topic-modal&#39;)&quot;&gt;
+
+    &lt;div class=&quot;bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl&quot;&gt;
+
+      &lt;div class=&quot;flex items-center justify-between mb-4&quot;&gt;
+
+        &lt;h3 class=&quot;text-lg font-bold text-slate-900&quot;&gt;Yeni Forum Konusu&lt;/h3&gt;
+
+        &lt;button onclick=&quot;closeModal(&#39;new-topic-modal&#39;)&quot; class=&quot;text-slate-400 hover:text-slate-600 text-xl&quot;&gt;&amp;times;&lt;/button&gt;
+
+      &lt;/div&gt;
+
+      &lt;form onsubmit=&quot;handleCreateTopic(event)&quot; class=&quot;space-y-4&quot;&gt;
+
+        &lt;div&gt;
+
+          &lt;label class=&quot;block text-sm font-medium text-slate-700 mb-1&quot;&gt;Başlık *&lt;/label&gt;
+
+          &lt;input type=&quot;text&quot; id=&quot;topic-title&quot; required placeholder=&quot;Örn: İstanbul&#39;da yaz sezonu mutfak ekibi arıyoruz&quot; class=&quot;w-full px-3 py-2 rounded-xl border border-slate-300 text-sm&quot; /&gt;
+
+        &lt;/div&gt;
+
+        &lt;div class=&quot;grid grid-cols-1 sm:grid-cols-2 gap-3&quot;&gt;
+
+          &lt;div&gt;
+
+            &lt;label class=&quot;block text-sm font-medium text-slate-700 mb-1&quot;&gt;Bölüm (Opsiyonel)&lt;/label&gt;
+
+            &lt;select id=&quot;topic-dept&quot; onchange=&quot;populateBranchSelect(&#39;topic-dept&#39;, &#39;topic-branch&#39;, true)&quot; class=&quot;w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white&quot;&gt;&lt;/select&gt;
+
+          &lt;/div&gt;
+
+          &lt;div&gt;
+
+            &lt;label class=&quot;block text-sm font-medium text-slate-700 mb-1&quot;&gt;Alan / Dal (Opsiyonel)&lt;/label&gt;
+
+            &lt;select id=&quot;topic-branch&quot; class=&quot;w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white&quot;&gt;&lt;/select&gt;
+
+          &lt;/div&gt;
+
+        &lt;/div&gt;
+
+        &lt;div&gt;
+
+          &lt;label class=&quot;block text-sm font-medium text-slate-700 mb-1&quot;&gt;İçerik *&lt;/label&gt;
+
+          &lt;textarea id=&quot;topic-content&quot; rows=&quot;4&quot; required placeholder=&quot;Detayları yazın...&quot; class=&quot;w-full px-3 py-2 rounded-xl border border-slate-300 text-sm&quot;&gt;&lt;/textarea&gt;
+
+        &lt;/div&gt;
+
+        &lt;button type=&quot;submit&quot; class=&quot;w-full py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-semibold&quot;&gt;Konuyu Yayınla&lt;/button&gt;
+
+      &lt;/form&gt;
+
+    &lt;/div&gt;
+
+  &lt;/div&gt;
+
+
+
+  &lt;!-- MODAL: Forum Konu Detayı ve Yorumlar --&gt;
+
+  &lt;div id=&quot;topic-detail-modal&quot; class=&quot;hidden fixed inset-0 z-40 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4&quot; onclick=&quot;if(event.target===this) closeModal(&#39;topic-detail-modal&#39;)&quot;&gt;
+
+    &lt;div id=&quot;topic-detail-content&quot; class=&quot;bg-white rounded-2xl max-w-2xl w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto&quot;&gt;&lt;/div&gt;
+
+  &lt;/div&gt;
+
+
+
+  &lt;script&gt;
+
+    let sb = null;
+
+    let currentUser = null;
+
+    let currentProfile = null;
+
+    let departments = [];
+
+    let branches = [];
+
+    let allProfiles = [];
+
+    let allTopics = [];
+
+
+
+    function esc(str) {
+
+      if (!str) return &#39;&#39;;
+
+      return String(str)
+
+        .replace(/&amp;/g, &#39;&amp;amp;&#39;)
+
+        .replace(/&lt;/g, &#39;&amp;lt;&#39;)
+
+        .replace(/&gt;/g, &#39;&amp;gt;&#39;)
+
+        .replace(/&quot;/g, &#39;&amp;quot;&#39;)
+
+        .replace(/&#39;/g, &#39;&amp;#39;&#39;);
+
+    }
+
+
+
+    function avatarHtml(p, sizeClass = &#39;w-11 h-11&#39;, textClass = &#39;text-sm&#39;) {
+
+      const initials = (p?.full_name || &#39;?&#39;).split(&#39; &#39;).map(w =&gt; w[0]).join(&#39;&#39;).slice(0, 2).toUpperCase();
+
+      if (p?.avatar_url) {
+
+        return `&lt;img src=&quot;${esc(p.avatar_url)}&quot; alt=&quot;${esc(p.full_name || &#39;Profil&#39;)}&quot; class=&quot;${sizeClass} rounded-xl object-cover border border-slate-200 shrink-0&quot; /&gt;`;
+
+      }
+
+      return `&lt;div class=&quot;${sizeClass} rounded-xl bg-teal-50 text-teal-700 font-bold ${textClass} flex items-center justify-center shrink-0&quot;&gt;${esc(initials)}&lt;/div&gt;`;
+
+    }
+
+
+
+    function updateAvatarPreview(url, fullName) {
+
+      const el = document.getElementById(&#39;prof-avatar-preview&#39;);
+
+      const removeBtn = document.getElementById(&#39;prof-avatar-remove&#39;);
+
+      if (!el) return;
+
+      if (url) {
+
+        el.innerHTML = `&lt;img src=&quot;${esc(url)}&quot; alt=&quot;Profil&quot; class=&quot;w-full h-full object-cover&quot; /&gt;`;
+
+        if (removeBtn) removeBtn.classList.remove(&#39;hidden&#39;);
+
+      } else {
+
+        const initials = (fullName || &#39;?&#39;).split(&#39; &#39;).map(w =&gt; w[0]).join(&#39;&#39;).slice(0, 2).toUpperCase();
+
+        el.textContent = initials;
+
+        if (removeBtn) removeBtn.classList.add(&#39;hidden&#39;);
+
+      }
+
+    }
+
+
+
+    async function handleAvatarUpload(e) {
+
+      const file = e.target.files?.[0];
+
+      if (!file || !currentUser) return;
+
+      if (file.size &gt; 2 * 1024 * 1024) {
+
+        e.target.value = &#39;&#39;;
+
+        return showToast(&#39;Fotoğraf en fazla 2 MB olabilir.&#39;, &#39;error&#39;);
+
+      }
+
+      const statusEl = document.getElementById(&#39;prof-avatar-status&#39;);
+
+      statusEl.textContent = &#39;Yükleniyor...&#39;;
+
+      statusEl.classList.remove(&#39;hidden&#39;);
+
+
+
+      const ext = (file.name.split(&#39;.&#39;).pop() || &#39;jpg&#39;).toLowerCase().replace(/[^a-z0-9]/g, &#39;&#39;);
+
+      const filePath = `${currentUser.id}/avatar.${ext}`;
+
+
+
+      const { error: upErr } = await sb.storage.from(&#39;avatars&#39;).upload(filePath, file, {
+
+        upsert: true,
+
+        contentType: file.type
+
+      });
+
+
+
+      if (upErr) {
+
+        statusEl.classList.add(&#39;hidden&#39;);
+
+        return showToast(&#39;Fotoğraf yüklenemedi: &#39; + upErr.message, &#39;error&#39;);
+
+      }
+
+
+
+      const { data: pubData } = sb.storage.from(&#39;avatars&#39;).getPublicUrl(filePath);
+
+      const publicUrl = `${pubData.publicUrl}?t=${Date.now()}`;
+
+
+
+      if (currentProfile) {
+
+        const { error: dbErr } = await sb.from(&#39;profiles&#39;).update({ avatar_url: publicUrl }).eq(&#39;id&#39;, currentUser.id);
+
+        if (dbErr) {
+
+          statusEl.classList.add(&#39;hidden&#39;);
+
+          return showToast(&#39;Fotoğraf kaydedilemedi: &#39; + dbErr.message, &#39;error&#39;);
+
+        }
+
+        currentProfile.avatar_url = publicUrl;
+
+      } else {
+
+        currentProfile = { id: currentUser.id, avatar_url: publicUrl };
+
+      }
+
+
+
+      updateAvatarPreview(publicUrl, currentProfile.full_name);
+
+      statusEl.textContent = &#39;Fotoğraf yüklendi!&#39;;
+
+      showToast(&#39;Profil fotoğrafınız güncellendi.&#39;);
+
+      setTimeout(() =&gt; statusEl.classList.add(&#39;hidden&#39;), 2500);
+
+    }
+
+
+
+    async function handleAvatarRemove() {
+
+      if (!currentUser || !currentProfile) return;
+
+      const { error } = await sb.from(&#39;profiles&#39;).update({ avatar_url: null }).eq(&#39;id&#39;, currentUser.id);
+
+      if (error) return showToast(&#39;Fotoğraf kaldırılamadı: &#39; + error.message, &#39;error&#39;);
+
+      currentProfile.avatar_url = null;
+
+      document.getElementById(&#39;prof-avatar-input&#39;).value = &#39;&#39;;
+
+      updateAvatarPreview(null, currentProfile.full_name);
+
+      showToast(&#39;Profil fotoğrafı kaldırıldı.&#39;);
+
+    }
+
+
+
+    function showToast(msg, type = &#39;success&#39;) {
+
+      const el = document.getElementById(&#39;toast&#39;);
+
+      el.textContent = msg;
+
+      el.className = `fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl shadow-lg text-sm font-medium text-white max-w-sm ${type === &#39;error&#39; ? &#39;bg-rose-600&#39; : &#39;bg-teal-700&#39;}`;
+
+      el.classList.remove(&#39;hidden&#39;);
+
+      setTimeout(() =&gt; el.classList.add(&#39;hidden&#39;), 3500);
+
+    }
+
+
+
+    function closeModal(id) {
+
+      document.getElementById(id).classList.add(&#39;hidden&#39;);
+
+    }
+
+
+
+    function getDeptName(id) {
+
+      return departments.find(d =&gt; d.id == id)?.name || &#39;Genel&#39;;
+
+    }
+
+
+
+    function getBranchName(id) {
+
+      return branches.find(b =&gt; b.id == id)?.name || &#39;&#39;;
+
+    }
+
+
+
+    function populateDeptSelect(selectId, includeAll) {
+
+      const el = document.getElementById(selectId);
+
+      if (!el) return;
+
+      el.innerHTML = includeAll ? &#39;&lt;option value=&quot;&quot;&gt;Tüm Bölümler&lt;/option&gt;&#39; : &#39;&lt;option value=&quot;&quot;&gt;Bölüm Seçin&lt;/option&gt;&#39;;
+
+      departments.forEach(d =&gt; {
+
+        el.innerHTML += `&lt;option value=&quot;${d.id}&quot;&gt;${esc(d.name)}&lt;/option&gt;`;
+
+      });
+
+    }
+
+
+
+    function populateBranchSelect(deptSelectId, branchSelectId, includeAll) {
+
+      const deptVal = document.getElementById(deptSelectId)?.value;
+
+      const el = document.getElementById(branchSelectId);
+
+      if (!el) return;
+
+      el.innerHTML = includeAll ? &#39;&lt;option value=&quot;&quot;&gt;Tüm Alanlar&lt;/option&gt;&#39; : &#39;&lt;option value=&quot;&quot;&gt;Alan / Dal Seçin&lt;/option&gt;&#39;;
+
+      const list = deptVal ? branches.filter(b =&gt; String(b.department_id) === String(deptVal)) : branches;
+
+      list.forEach(b =&gt; {
+
+        el.innerHTML += `&lt;option value=&quot;${b.id}&quot;&gt;${esc(b.name)}&lt;/option&gt;`;
+
+      });
+
+    }
+
+
+
+    function setAuthTab(tab) {
+
+      const isLogin = tab === &#39;login&#39;;
+
+      document.getElementById(&#39;login-form&#39;).classList.toggle(&#39;hidden&#39;, !isLogin);
+
+      document.getElementById(&#39;register-form&#39;).classList.toggle(&#39;hidden&#39;, isLogin);
+
+      document.getElementById(&#39;auth-tab-login&#39;).className = `py-3 text-sm font-semibold transition ${isLogin ? &#39;tab-active&#39; : &#39;text-slate-600 hover:bg-slate-50&#39;}`;
+
+      document.getElementById(&#39;auth-tab-register&#39;).className = `py-3 text-sm font-semibold transition ${!isLogin ? &#39;tab-active&#39; : &#39;text-slate-600 hover:bg-slate-50&#39;}`;
+
+    }
+
+
+
+    function switchView(viewName) {
+
+      if (!currentUser) {
+
+        viewName = &#39;auth&#39;;
+
+      } else if (currentProfile &amp;&amp; !currentProfile.is_approved &amp;&amp; !currentProfile.is_admin &amp;&amp; viewName !== &#39;profile&#39;) {
+
+        viewName = &#39;pending&#39;;
+
+      }
+
+
+
+      [&#39;auth&#39;, &#39;pending&#39;, &#39;directory&#39;, &#39;forum&#39;, &#39;profile&#39;, &#39;admin&#39;].forEach(v =&gt; {
+
+        document.getElementById(`view-${v}`).classList.toggle(&#39;hidden&#39;, v !== viewName);
+
+      });
+
+
+
+      document.querySelectorAll(&#39;.nav-btn&#39;).forEach(btn =&gt; {
+
+        const active = btn.dataset.view === viewName;
+
+        btn.classList.toggle(&#39;tab-active&#39;, active);
+
+        if (btn.id === &#39;admin-nav-btn&#39; &amp;&amp; !active) {
+
+          btn.classList.add(&#39;bg-amber-50&#39;, &#39;text-amber-700&#39;);
+
+        }
+
+      });
+
+
+
+      if (viewName === &#39;directory&#39;) loadDirectory();
+
+      if (viewName === &#39;forum&#39;) loadForum();
+
+      if (viewName === &#39;profile&#39;) fillProfileForm();
+
+      if (viewName === &#39;admin&#39;) loadAdminPanel();
+
+    }
+
+
+
+    async function loadMeta() {
+
+      const [dRes, bRes] = await Promise.all([
+
+        sb.from(&#39;departments&#39;).select(&#39;*&#39;).order(&#39;id&#39;),
+
+        sb.from(&#39;branches&#39;).select(&#39;*&#39;).order(&#39;id&#39;)
+
+      ]);
+
+      departments = dRes.data || [];
+
+      branches = bRes.data || [];
+
+
+
+      populateDeptSelect(&#39;reg-dept&#39;, false);
+
+      populateBranchSelect(&#39;reg-dept&#39;, &#39;reg-branch&#39;, false);
+
+      populateDeptSelect(&#39;prof-dept&#39;, false);
+
+      populateBranchSelect(&#39;prof-dept&#39;, &#39;prof-branch&#39;, false);
+
+      populateDeptSelect(&#39;filter-dept&#39;, true);
+
+      populateBranchSelect(&#39;filter-dept&#39;, &#39;filter-branch&#39;, true);
+
+      populateDeptSelect(&#39;forum-filter-dept&#39;, true);
+
+      populateBranchSelect(&#39;forum-filter-dept&#39;, &#39;forum-filter-branch&#39;, true);
+
+      populateDeptSelect(&#39;topic-dept&#39;, true);
+
+      populateBranchSelect(&#39;topic-dept&#39;, &#39;topic-branch&#39;, true);
+
+    }
+
+
+
+    async function loadCurrentSession() {
+
+      const { data: { session } } = await sb.auth.getSession();
+
+      if (!session) {
+
+        currentUser = null;
+
+        currentProfile = null;
+
+        document.getElementById(&#39;main-nav&#39;).classList.add(&#39;hidden&#39;);
+
+        switchView(&#39;auth&#39;);
+
+        return;
+
+      }
+
+
+
+      currentUser = session.user;
+
+      const { data: prof } = await sb.from(&#39;profiles&#39;).select(&#39;*&#39;).eq(&#39;id&#39;, currentUser.id).single();
+
+      currentProfile = prof || null;
+
+
+
+      document.getElementById(&#39;main-nav&#39;).classList.remove(&#39;hidden&#39;);
+
+      const isAdmin = !!currentProfile?.is_admin;
+
+      document.getElementById(&#39;admin-nav-btn&#39;).classList.toggle(&#39;hidden&#39;, !isAdmin);
+
+
+
+      if (isAdmin) updatePendingBadge();
+
+
+
+      if (!currentProfile) {
+
+        switchView(&#39;profile&#39;);
+
+      } else if (!currentProfile.is_approved &amp;&amp; !currentProfile.is_admin) {
+
+        switchView(&#39;pending&#39;);
+
+      } else {
+
+        switchView(&#39;directory&#39;);
+
+      }
+
+    }
+
+
+
+    async function handleLogin(e) {
+
+      e.preventDefault();
+
+      const email = document.getElementById(&#39;login-email&#39;).value.trim();
+
+      const password = document.getElementById(&#39;login-password&#39;).value;
+
+      const { error } = await sb.auth.signInWithPassword({ email, password });
+
+      if (error) return showToast(&#39;Giriş başarısız: &#39; + error.message, &#39;error&#39;);
+
+      showToast(&#39;Hoş geldiniz!&#39;);
+
+      await loadCurrentSession();
+
+    }
+
+
+
+    async function handleRegister(e) {
+
+      e.preventDefault();
+
+      const email = document.getElementById(&#39;reg-email&#39;).value.trim();
+
+      const password = document.getElementById(&#39;reg-password&#39;).value;
+
+
+
+      const { data, error } = await sb.auth.signUp({ email, password });
+
+      if (error) return showToast(&#39;Kayıt hatası: &#39; + error.message, &#39;error&#39;);
+
+
+
+      const userId = data.user?.id;
+
+      if (!userId) return showToast(&#39;Lütfen e-posta adresinizi doğrulayın ve giriş yapın.&#39;);
+
+
+
+      if (data.session) {
+
+        const { error: profErr } = await sb.from(&#39;profiles&#39;).insert({
+
+          id: userId,
+
+          full_name: document.getElementById(&#39;reg-name&#39;).value.trim(),
+
+          graduation_year: parseInt(document.getElementById(&#39;reg-year&#39;).value, 10),
+
+          department_id: parseInt(document.getElementById(&#39;reg-dept&#39;).value, 10),
+
+          branch_id: parseInt(document.getElementById(&#39;reg-branch&#39;).value, 10),
+
+          phone: document.getElementById(&#39;reg-phone&#39;).value.trim(),
+
+          contact_phone: document.getElementById(&#39;reg-contact-phone&#39;).value.trim(),
+
+          contact_email: email,
+
+          job_title: document.getElementById(&#39;reg-job&#39;).value.trim(),
+
+          company: document.getElementById(&#39;reg-company&#39;).value.trim(),
+
+          city: document.getElementById(&#39;reg-city&#39;).value.trim(),
+
+          bio: document.getElementById(&#39;reg-bio&#39;).value.trim(),
+
+          show_contact: document.getElementById(&#39;reg-show-contact&#39;).checked
+
+        });
+
+        if (profErr) return showToast(&#39;Profil kaydedilemedi: &#39; + profErr.message, &#39;error&#39;);
+
+        showToast(&#39;Kaydınız alındı, yönetici onayı bekleniyor.&#39;);
+
+        await loadCurrentSession();
+
+      } else {
+
+        showToast(&#39;Kayıt oluşturuldu! E-postanızdaki onay linkine tıklayıp giriş yapın.&#39;);
+
+        setAuthTab(&#39;login&#39;);
+
+      }
+
+    }
+
+
+
+    async function handleLogout() {
+
+      await sb.auth.signOut();
+
+      currentUser = null;
+
+      currentProfile = null;
+
+      document.getElementById(&#39;main-nav&#39;).classList.add(&#39;hidden&#39;);
+
+      switchView(&#39;auth&#39;);
+
+    }
+
+
+
+    function fillProfileForm() {
+
+      if (!currentProfile) {
+
+        document.getElementById(&#39;prof-email&#39;).value = currentUser?.email || &#39;&#39;;
+
+        return;
+
+      }
+
+      document.getElementById(&#39;prof-name&#39;).value = currentProfile.full_name || &#39;&#39;;
+
+      document.getElementById(&#39;prof-year&#39;).value = currentProfile.graduation_year || &#39;&#39;;
+
+      document.getElementById(&#39;prof-dept&#39;).value = currentProfile.department_id || &#39;&#39;;
+
+      populateBranchSelect(&#39;prof-dept&#39;, &#39;prof-branch&#39;, false);
+
+      document.getElementById(&#39;prof-branch&#39;).value = currentProfile.branch_id || &#39;&#39;;
+
+      document.getElementById(&#39;prof-job&#39;).value = currentProfile.job_title || &#39;&#39;;
+
+      document.getElementById(&#39;prof-company&#39;).value = currentProfile.company || &#39;&#39;;
+
+      document.getElementById(&#39;prof-city&#39;).value = currentProfile.city || &#39;&#39;;
+
+      document.getElementById(&#39;prof-phone&#39;).value = currentProfile.phone || &#39;&#39;;
+
+      document.getElementById(&#39;prof-contact-phone&#39;).value = currentProfile.contact_phone || &#39;&#39;;
+
+      document.getElementById(&#39;prof-email&#39;).value = currentProfile.contact_email || currentUser?.email || &#39;&#39;;
+
+      document.getElementById(&#39;prof-bio&#39;).value = currentProfile.bio || &#39;&#39;;
+
+      document.getElementById(&#39;prof-show-contact&#39;).checked = !!currentProfile.show_contact;
+
+      updateAvatarPreview(currentProfile.avatar_url, currentProfile.full_name);
+
+    }
+
+
+
+    async function handleUpdateProfile(e) {
+
+      e.preventDefault();
+
+      const payload = {
+
+        id: currentUser.id,
+
+        full_name: document.getElementById(&#39;prof-name&#39;).value.trim(),
+
+        graduation_year: parseInt(document.getElementById(&#39;prof-year&#39;).value, 10),
+
+        department_id: parseInt(document.getElementById(&#39;prof-dept&#39;).value, 10),
+
+        branch_id: parseInt(document.getElementById(&#39;prof-branch&#39;).value, 10),
+
+        job_title: document.getElementById(&#39;prof-job&#39;).value.trim(),
+
+        company: document.getElementById(&#39;prof-company&#39;).value.trim(),
+
+        city: document.getElementById(&#39;prof-city&#39;).value.trim(),
+
+        phone: document.getElementById(&#39;prof-phone&#39;).value.trim(),
+
+        contact_phone: document.getElementById(&#39;prof-contact-phone&#39;).value.trim(),
+
+        contact_email: document.getElementById(&#39;prof-email&#39;).value.trim(),
+
+        bio: document.getElementById(&#39;prof-bio&#39;).value.trim(),
+
+        show_contact: document.getElementById(&#39;prof-show-contact&#39;).checked,
+
+        avatar_url: currentProfile?.avatar_url || null
+
+      };
+
+
+
+      const { error } = currentProfile
+
+        ? await sb.from(&#39;profiles&#39;).update(payload).eq(&#39;id&#39;, currentUser.id)
+
+        : await sb.from(&#39;profiles&#39;).insert(payload);
+
+
+
+      if (error) return showToast(&#39;Kaydedilemedi: &#39; + error.message, &#39;error&#39;);
+
+      showToast(&#39;Profiliniz güncellendi.&#39;);
+
+      await loadCurrentSession();
+
+    }
+
+
+
+    async function loadDirectory() {
+
+      const { data, error } = await sb
+
+        .from(&#39;profiles&#39;)
+
+        .select(&#39;*&#39;)
+
+        .eq(&#39;is_approved&#39;, true)
+
+        .order(&#39;graduation_year&#39;, { ascending: true });
+
+
+
+      if (error) return showToast(&#39;Rehber yüklenemedi: &#39; + error.message, &#39;error&#39;);
+
+      allProfiles = data || [];
+
+      renderDirectory();
+
+    }
+
+
+
+    function renderDirectory() {
+
+      const q = (document.getElementById(&#39;filter-search&#39;).value || &#39;&#39;).toLowerCase().trim();
+
+      const dept = document.getElementById(&#39;filter-dept&#39;).value;
+
+      const branch = document.getElementById(&#39;filter-branch&#39;).value;
+
+      const year = document.getElementById(&#39;filter-year&#39;).value;
+
+
+
+      const filtered = allProfiles.filter(p =&gt; {
+
+        if (dept &amp;&amp; String(p.department_id) !== String(dept)) return false;
+
+        if (branch &amp;&amp; String(p.branch_id) !== String(branch)) return false;
+
+        if (year &amp;&amp; String(p.graduation_year) !== String(year)) return false;
+
+        if (q) {
+
+          const blob = `${p.full_name} ${p.job_title || &#39;&#39;} ${p.company || &#39;&#39;} ${p.city || &#39;&#39;} ${p.bio || &#39;&#39;}`.toLowerCase();
+
+          if (!blob.includes(q)) return false;
+
+        }
+
+        return true;
+
+      });
+
+
+
+      document.getElementById(&#39;dir-count&#39;).textContent = `${filtered.length} mezun`;
+
+      const grid = document.getElementById(&#39;directory-grid&#39;);
+
+
+
+      if (filtered.length === 0) {
+
+        grid.innerHTML = `&lt;div class=&quot;col-span-full bg-white rounded-2xl border border-slate-200 p-10 text-center text-sm text-slate-500&quot;&gt;Aramanıza uygun onaylı mezun bulunamadı.&lt;/div&gt;`;
+
+        return;
+
+      }
+
+
+
+      grid.innerHTML = filtered.map(p =&gt; {
+
+        return `
+
+          &lt;div onclick=&quot;openProfileModal(&#39;${p.id}&#39;)&quot; class=&quot;bg-white rounded-2xl border border-slate-200 p-5 hover:border-teal-400 hover:shadow-md transition cursor-pointer flex flex-col gap-3&quot;&gt;
+
+            &lt;div class=&quot;flex items-start justify-between gap-3&quot;&gt;
+
+              &lt;div class=&quot;flex items-center gap-3&quot;&gt;
+
+                ${avatarHtml(p, &#39;w-12 h-12&#39;, &#39;text-sm&#39;)}
+
+                &lt;div&gt;
+
+                  &lt;h3 class=&quot;font-bold text-slate-900 text-sm&quot;&gt;${esc(p.full_name)}&lt;/h3&gt;
+
+                  &lt;p class=&quot;text-xs text-slate-500&quot;&gt;${esc(p.job_title || &#39;Mezun&#39;)}${p.company ? &#39; · &#39; + esc(p.company) : &#39;&#39;}&lt;/p&gt;
+
+                &lt;/div&gt;
+
+              &lt;/div&gt;
+
+              &lt;span class=&quot;px-2 py-0.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold shrink-0&quot;&gt;${esc(p.graduation_year)}&lt;/span&gt;
+
+            &lt;/div&gt;
+
+            &lt;div class=&quot;flex flex-wrap gap-1.5&quot;&gt;
+
+              &lt;span class=&quot;px-2 py-0.5 rounded-md bg-teal-50 text-teal-700 text-xs font-medium&quot;&gt;${esc(getDeptName(p.department_id))}&lt;/span&gt;
+
+              ${p.branch_id ? `&lt;span class=&quot;px-2 py-0.5 rounded-md bg-sky-50 text-sky-700 text-xs font-medium&quot;&gt;${esc(getBranchName(p.branch_id))}&lt;/span&gt;` : &#39;&#39;}
+
+            &lt;/div&gt;
+
+            ${p.city ? `&lt;p class=&quot;text-xs text-slate-500&quot;&gt;📍 ${esc(p.city)}&lt;/p&gt;` : &#39;&#39;}
+
+          &lt;/div&gt;
+
+        `;
+
+      }).join(&#39;&#39;);
+
+    }
+
+
+
+    function openProfileModal(id) {
+
+      const p = allProfiles.find(x =&gt; x.id === id);
+
+      if (!p) return;
+
+      const canSeeContact = p.show_contact || currentProfile?.is_admin || currentUser?.id === p.id;
+
+      const canSeePrivatePhone = currentProfile?.is_admin || currentUser?.id === p.id;
+
+
+
+      document.getElementById(&#39;profile-modal-content&#39;).innerHTML = `
+
+        &lt;div class=&quot;flex items-start justify-between gap-3 mb-4&quot;&gt;
+
+          &lt;div class=&quot;flex items-center gap-3&quot;&gt;
+
+            ${avatarHtml(p, &#39;w-16 h-16&#39;, &#39;text-xl&#39;)}
+
+            &lt;div&gt;
+
+              &lt;h3 class=&quot;text-xl font-bold text-slate-900&quot;&gt;${esc(p.full_name)}&lt;/h3&gt;
+
+              &lt;p class=&quot;text-sm text-slate-600&quot;&gt;${esc(p.job_title || &#39;Mezun&#39;)}${p.company ? &#39; · &#39; + esc(p.company) : &#39;&#39;}&lt;/p&gt;
+
+            &lt;/div&gt;
+
+          &lt;/div&gt;
+
+          &lt;button onclick=&quot;closeModal(&#39;profile-modal&#39;)&quot; class=&quot;text-slate-400 hover:text-slate-600 text-2xl leading-none&quot;&gt;&amp;times;&lt;/button&gt;
+
+        &lt;/div&gt;
+
+
+
+        &lt;div class=&quot;flex flex-wrap gap-2 mb-4&quot;&gt;
+
+          &lt;span class=&quot;px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold&quot;&gt;${esc(p.graduation_year)} Mezunu&lt;/span&gt;
+
+          &lt;span class=&quot;px-2.5 py-1 rounded-lg bg-teal-50 text-teal-700 text-xs font-semibold&quot;&gt;${esc(getDeptName(p.department_id))}&lt;/span&gt;
+
+          ${p.branch_id ? `&lt;span class=&quot;px-2.5 py-1 rounded-lg bg-sky-50 text-sky-700 text-xs font-semibold&quot;&gt;${esc(getBranchName(p.branch_id))}&lt;/span&gt;` : &#39;&#39;}
+
+          ${p.city ? `&lt;span class=&quot;px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 text-xs font-semibold&quot;&gt;📍 ${esc(p.city)}&lt;/span&gt;` : &#39;&#39;}
+
+        &lt;/div&gt;
+
+
+
+        ${p.bio ? `&lt;div class=&quot;bg-slate-50 rounded-xl p-4 text-sm text-slate-700 leading-relaxed mb-4&quot;&gt;${esc(p.bio)}&lt;/div&gt;` : &#39;&#39;}
+
+
+
+        &lt;div class=&quot;border-t border-slate-200 pt-4 space-y-2 text-sm&quot;&gt;
+
+          &lt;h4 class=&quot;text-xs font-bold text-slate-400 uppercase tracking-wide mb-2&quot;&gt;İletişim Bilgileri&lt;/h4&gt;
+
+          ${canSeeContact ? `
+
+            ${p.contact_phone ? `&lt;p&gt;&lt;span class=&quot;text-slate-500&quot;&gt;İletişim Telefonu:&lt;/span&gt; &lt;a class=&quot;text-teal-700 font-medium&quot; href=&quot;tel:${esc(p.contact_phone)}&quot;&gt;${esc(p.contact_phone)}&lt;/a&gt;&lt;/p&gt;` : &#39;&#39;}
+
+            ${p.contact_email ? `&lt;p&gt;&lt;span class=&quot;text-slate-500&quot;&gt;E-posta:&lt;/span&gt; &lt;a class=&quot;text-teal-700 font-medium&quot; href=&quot;mailto:${esc(p.contact_email)}&quot;&gt;${esc(p.contact_email)}&lt;/a&gt;&lt;/p&gt;` : &#39;&#39;}
+
+          ` : `&lt;p class=&quot;text-xs text-slate-500&quot;&gt;Bu mezun iletişim bilgilerini gizlemeyi tercih etmiş.&lt;/p&gt;`}
+
+          ${canSeePrivatePhone &amp;&amp; p.phone ? `&lt;p class=&quot;text-xs text-amber-700 bg-amber-50 px-3 py-2 rounded-lg&quot;&gt;Kayıt Telefonu (Gizli): ${esc(p.phone)}&lt;/p&gt;` : &#39;&#39;}
+
+        &lt;/div&gt;
+
+      `;
+
+      document.getElementById(&#39;profile-modal&#39;).classList.remove(&#39;hidden&#39;);
+
+    }
+
+
+
+    async function loadForum() {
+
+      const { data, error } = await sb
+
+        .from(&#39;forum_topics&#39;)
+
+        .select(&#39;*, profiles(full_name, graduation_year), forum_replies(count)&#39;)
+
+        .order(&#39;created_at&#39;, { ascending: false });
+
+
+
+      if (error) return showToast(&#39;Forum yüklenemedi: &#39; + error.message, &#39;error&#39;);
+
+      allTopics = data || [];
+
+      renderForum();
+
+    }
+
+
+
+    function renderForum() {
+
+      const dept = document.getElementById(&#39;forum-filter-dept&#39;).value;
+
+      const branch = document.getElementById(&#39;forum-filter-branch&#39;).value;
+
+
+
+      const filtered = allTopics.filter(t =&gt; {
+
+        if (dept &amp;&amp; String(t.department_id) !== String(dept)) return false;
+
+        if (branch &amp;&amp; String(t.branch_id) !== String(branch)) return false;
+
+        return true;
+
+      });
+
+
+
+      const list = document.getElementById(&#39;forum-list&#39;);
+
+      if (filtered.length === 0) {
+
+        list.innerHTML = `&lt;div class=&quot;bg-white rounded-2xl border border-slate-200 p-10 text-center text-sm text-slate-500&quot;&gt;Bu kategoride henüz konu açılmamış. İlk konuyu siz açabilirsiniz!&lt;/div&gt;`;
+
+        return;
+
+      }
+
+
+
+      list.innerHTML = filtered.map(t =&gt; {
+
+        const replyCount = t.forum_replies?.[0]?.count || 0;
+
+        const dateStr = new Date(t.created_at).toLocaleDateString(&#39;tr-TR&#39;);
+
+        return `
+
+          &lt;div onclick=&quot;openTopicDetail(${t.id})&quot; class=&quot;bg-white rounded-2xl border border-slate-200 p-5 hover:border-teal-400 hover:shadow-md transition cursor-pointer&quot;&gt;
+
+            &lt;div class=&quot;flex items-start justify-between gap-3&quot;&gt;
+
+              &lt;div&gt;
+
+                &lt;div class=&quot;flex flex-wrap gap-1.5 mb-2&quot;&gt;
+
+                  &lt;span class=&quot;px-2 py-0.5 rounded-md bg-teal-50 text-teal-700 text-xs font-medium&quot;&gt;${esc(t.department_id ? getDeptName(t.department_id) : &#39;Genel&#39;)}&lt;/span&gt;
+
+                  ${t.branch_id ? `&lt;span class=&quot;px-2 py-0.5 rounded-md bg-sky-50 text-sky-700 text-xs font-medium&quot;&gt;${esc(getBranchName(t.branch_id))}&lt;/span&gt;` : &#39;&#39;}
+
+                &lt;/div&gt;
+
+                &lt;h3 class=&quot;font-bold text-slate-900 text-base&quot;&gt;${esc(t.title)}&lt;/h3&gt;
+
+                &lt;p class=&quot;text-sm text-slate-600 line-clamp-2 mt-1&quot;&gt;${esc(t.content)}&lt;/p&gt;
+
+              &lt;/div&gt;
+
+              &lt;span class=&quot;px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-semibold shrink-0&quot;&gt;💬 ${replyCount}&lt;/span&gt;
+
+            &lt;/div&gt;
+
+            &lt;div class=&quot;mt-3 pt-3 border-t border-slate-100 text-xs text-slate-500 flex justify-between&quot;&gt;
+
+              &lt;span&gt;${esc(t.profiles?.full_name || &#39;Mezun&#39;)} (${esc(t.profiles?.graduation_year || &#39;&#39;)})&lt;/span&gt;
+
+              &lt;span&gt;${dateStr}&lt;/span&gt;
+
+            &lt;/div&gt;
+
+          &lt;/div&gt;
+
+        `;
+
+      }).join(&#39;&#39;);
+
+    }
+
+
+
+    function openNewTopicModal() {
+
+      document.getElementById(&#39;topic-title&#39;).value = &#39;&#39;;
+
+      document.getElementById(&#39;topic-content&#39;).value = &#39;&#39;;
+
+      document.getElementById(&#39;new-topic-modal&#39;).classList.remove(&#39;hidden&#39;);
+
+    }
+
+
+
+    async function handleCreateTopic(e) {
+
+      e.preventDefault();
+
+      const dept = document.getElementById(&#39;topic-dept&#39;).value;
+
+      const branch = document.getElementById(&#39;topic-branch&#39;).value;
+
+      const { error } = await sb.from(&#39;forum_topics&#39;).insert({
+
+        author_id: currentUser.id,
+
+        department_id: dept ? parseInt(dept, 10) : null,
+
+        branch_id: branch ? parseInt(branch, 10) : null,
+
+        title: document.getElementById(&#39;topic-title&#39;).value.trim(),
+
+        content: document.getElementById(&#39;topic-content&#39;).value.trim()
+
+      });
+
+      if (error) return showToast(&#39;Konu açılamadı: &#39; + error.message, &#39;error&#39;);
+
+      closeModal(&#39;new-topic-modal&#39;);
+
+      showToast(&#39;Konu yayınlandı.&#39;);
+
+      await loadForum();
+
+    }
+
+
+
+    async function openTopicDetail(topicId) {
+
+      const topic = allTopics.find(t =&gt; t.id === topicId);
+
+      if (!topic) return;
+
+
+
+      const { data: replies } = await sb
+
+        .from(&#39;forum_replies&#39;)
+
+        .select(&#39;*, profiles(full_name, graduation_year)&#39;)
+
+        .eq(&#39;topic_id&#39;, topicId)
+
+        .order(&#39;created_at&#39;, { ascending: true });
+
+
+
+      const canDeleteTopic = currentProfile?.is_admin || currentUser?.id === topic.author_id;
+
+
+
+      document.getElementById(&#39;topic-detail-content&#39;).innerHTML = `
+
+        &lt;div class=&quot;flex items-start justify-between gap-3 mb-3&quot;&gt;
+
+          &lt;div&gt;
+
+            &lt;div class=&quot;flex flex-wrap gap-1.5 mb-2&quot;&gt;
+
+              &lt;span class=&quot;px-2 py-0.5 rounded-md bg-teal-50 text-teal-700 text-xs font-medium&quot;&gt;${esc(topic.department_id ? getDeptName(topic.department_id) : &#39;Genel&#39;)}&lt;/span&gt;
+
+              ${topic.branch_id ? `&lt;span class=&quot;px-2 py-0.5 rounded-md bg-sky-50 text-sky-700 text-xs font-medium&quot;&gt;${esc(getBranchName(topic.branch_id))}&lt;/span&gt;` : &#39;&#39;}
+
+            &lt;/div&gt;
+
+            &lt;h3 class=&quot;text-xl font-bold text-slate-900&quot;&gt;${esc(topic.title)}&lt;/h3&gt;
+
+            &lt;p class=&quot;text-xs text-slate-500 mt-1&quot;&gt;${esc(topic.profiles?.full_name || &#39;Mezun&#39;)} (${esc(topic.profiles?.graduation_year || &#39;&#39;)}) · ${new Date(topic.created_at).toLocaleString(&#39;tr-TR&#39;)}&lt;/p&gt;
+
+          &lt;/div&gt;
+
+          &lt;button onclick=&quot;closeModal(&#39;topic-detail-modal&#39;)&quot; class=&quot;text-slate-400 hover:text-slate-600 text-2xl leading-none&quot;&gt;&amp;times;&lt;/button&gt;
+
+        &lt;/div&gt;
+
+
+
+        &lt;div class=&quot;bg-slate-50 rounded-xl p-4 text-sm text-slate-800 whitespace-pre-line leading-relaxed mb-4&quot;&gt;${esc(topic.content)}&lt;/div&gt;
+
+
+
+        ${canDeleteTopic ? `&lt;button onclick=&quot;deleteTopic(${topic.id})&quot; class=&quot;mb-4 text-xs text-rose-600 hover:underline font-medium&quot;&gt;Bu konuyu sil&lt;/button&gt;` : &#39;&#39;}
+
+
+
+        &lt;div class=&quot;border-t border-slate-200 pt-4 space-y-3&quot;&gt;
+
+          &lt;h4 class=&quot;text-xs font-bold text-slate-400 uppercase tracking-wide&quot;&gt;Yorumlar (${(replies || []).length})&lt;/h4&gt;
+
+          &lt;div class=&quot;space-y-2.5&quot;&gt;
+
+            ${(replies || []).length === 0 ? `&lt;p class=&quot;text-xs text-slate-400&quot;&gt;Henüz yorum yok. İlk yanıtı siz yazın.&lt;/p&gt;` : (replies || []).map(r =&gt; `
+
+              &lt;div class=&quot;bg-white border border-slate-200 rounded-xl p-3&quot;&gt;
+
+                &lt;div class=&quot;flex justify-between items-center text-xs text-slate-500 mb-1&quot;&gt;
+
+                  &lt;span class=&quot;font-semibold text-slate-700&quot;&gt;${esc(r.profiles?.full_name || &#39;Mezun&#39;)} (${esc(r.profiles?.graduation_year || &#39;&#39;)})&lt;/span&gt;
+
+                  &lt;span&gt;${new Date(r.created_at).toLocaleString(&#39;tr-TR&#39;)}&lt;/span&gt;
+
+                &lt;/div&gt;
+
+                &lt;p class=&quot;text-sm text-slate-700 whitespace-pre-line&quot;&gt;${esc(r.content)}&lt;/p&gt;
+
+              &lt;/div&gt;
+
+            `).join(&#39;&#39;)}
+
+          &lt;/div&gt;
+
+
+
+          &lt;form onsubmit=&quot;handleReply(event, ${topic.id})&quot; class=&quot;pt-2 flex flex-col sm:flex-row gap-2&quot;&gt;
+
+            &lt;input id=&quot;reply-input&quot; required placeholder=&quot;Yorumunuzu yazın...&quot; class=&quot;flex-1 px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-teal-500 outline-none&quot; /&gt;
+
+            &lt;button type=&quot;submit&quot; class=&quot;px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-semibold&quot;&gt;Gönder&lt;/button&gt;
+
+          &lt;/form&gt;
+
+        &lt;/div&gt;
+
+      `;
+
+      document.getElementById(&#39;topic-detail-modal&#39;).classList.remove(&#39;hidden&#39;);
+
+    }
+
+
+
+    async function handleReply(e, topicId) {
+
+      e.preventDefault();
+
+      const input = document.getElementById(&#39;reply-input&#39;);
+
+      const { error } = await sb.from(&#39;forum_replies&#39;).insert({
+
+        topic_id: topicId,
+
+        author_id: currentUser.id,
+
+        content: input.value.trim()
+
+      });
+
+      if (error) return showToast(&#39;Yorum eklenemedi: &#39; + error.message, &#39;error&#39;);
+
+      showToast(&#39;Yorum eklendi.&#39;);
+
+      await loadForum();
+
+      await openTopicDetail(topicId);
+
+    }
+
+
+
+    async function deleteTopic(topicId) {
+
+      if (!confirm(&#39;Bu konuyu ve yorumlarını silmek istediğinize emin misiniz?&#39;)) return;
+
+      const { error } = await sb.from(&#39;forum_topics&#39;).delete().eq(&#39;id&#39;, topicId);
+
+      if (error) return showToast(&#39;Silinemedi: &#39; + error.message, &#39;error&#39;);
+
+      closeModal(&#39;topic-detail-modal&#39;);
+
+      showToast(&#39;Konu silindi.&#39;);
+
+      await loadForum();
+
+    }
+
+
+
+    async function updatePendingBadge() {
+
+      const { count } = await sb
+
+        .from(&#39;profiles&#39;)
+
+        .select(&#39;id&#39;, { count: &#39;exact&#39;, head: true })
+
+        .eq(&#39;is_approved&#39;, false);
+
+      const badge = document.getElementById(&#39;pending-badge&#39;);
+
+      if (count &amp;&amp; count &gt; 0) {
+
+        badge.textContent = count;
+
+        badge.classList.remove(&#39;hidden&#39;);
+
+      } else {
+
+        badge.classList.add(&#39;hidden&#39;);
+
+      }
+
+    }
+
+
+
+    async function loadAdminPanel() {
+
+      const { data, error } = await sb
+
+        .from(&#39;profiles&#39;)
+
+        .select(&#39;*&#39;)
+
+        .order(&#39;created_at&#39;, { ascending: false });
+
+
+
+      if (error) return showToast(&#39;Liste yüklenemedi: &#39; + error.message, &#39;error&#39;);
+
+      const pending = (data || []).filter(p =&gt; !p.is_approved);
+
+      const approved = (data || []).filter(p =&gt; p.is_approved);
+
+
+
+      updatePendingBadge();
+
+
+
+      document.getElementById(&#39;admin-pending-list&#39;).innerHTML = pending.length === 0
+
+        ? `&lt;div class=&quot;bg-white rounded-2xl border border-slate-200 p-6 text-sm text-slate-500&quot;&gt;Şu an onay bekleyen yeni başvuru yok.&lt;/div&gt;`
+
+        : pending.map(p =&gt; `
+
+          &lt;div class=&quot;bg-white rounded-2xl border border-amber-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm&quot;&gt;
+
+            &lt;div class=&quot;text-sm space-y-1&quot;&gt;
+
+              &lt;div class=&quot;font-bold text-slate-900&quot;&gt;${esc(p.full_name)} &lt;span class=&quot;text-xs font-semibold text-slate-500&quot;&gt;(${esc(p.graduation_year)} Mezunu)&lt;/span&gt;&lt;/div&gt;
+
+              &lt;div class=&quot;text-xs text-slate-600&quot;&gt;${esc(getDeptName(p.department_id))} · ${esc(getBranchName(p.branch_id))}&lt;/div&gt;
+
+              &lt;div class=&quot;text-xs text-slate-600&quot;&gt;Tel: &lt;strong&gt;${esc(p.phone || &#39;-&#39;)}&lt;/strong&gt; · Mail: &lt;strong&gt;${esc(p.contact_email || &#39;-&#39;)}&lt;/strong&gt;&lt;/div&gt;
+
+              ${(p.job_title || p.company || p.city) ? `&lt;div class=&quot;text-xs text-slate-500&quot;&gt;${esc(p.job_title || &#39;&#39;)} ${esc(p.company || &#39;&#39;)} ${esc(p.city || &#39;&#39;)}&lt;/div&gt;` : &#39;&#39;}
+
+            &lt;/div&gt;
+
+            &lt;button onclick=&quot;setApproval(&#39;${p.id}&#39;, true)&quot; class=&quot;px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-semibold shrink-0 transition&quot;&gt;Onayla&lt;/button&gt;
+
+          &lt;/div&gt;
+
+        `).join(&#39;&#39;);
+
+
+
+      document.getElementById(&#39;admin-approved-list&#39;).innerHTML = approved.map(p =&gt; `
+
+        &lt;div class=&quot;bg-white rounded-xl border border-slate-200 p-3 flex items-center justify-between gap-3&quot;&gt;
+
+          &lt;div class=&quot;text-sm&quot;&gt;
+
+            &lt;span class=&quot;font-semibold text-slate-900&quot;&gt;${esc(p.full_name)}&lt;/span&gt;
+
+            &lt;span class=&quot;text-xs text-slate-500 ml-1&quot;&gt;(${esc(p.graduation_year)} · ${esc(getBranchName(p.branch_id))})&lt;/span&gt;
+
+            ${p.is_admin ? `&lt;span class=&quot;ml-2 px-2 py-0.5 rounded bg-purple-100 text-purple-700 text-xs font-semibold&quot;&gt;Yönetici&lt;/span&gt;` : &#39;&#39;}
+
+          &lt;/div&gt;
+
+          ${!p.is_admin ? `&lt;button onclick=&quot;setApproval(&#39;${p.id}&#39;, false)&quot; class=&quot;px-3 py-1 rounded-lg bg-slate-100 hover:bg-rose-50 hover:text-rose-700 text-slate-600 text-xs font-medium transition&quot;&gt;Onayı Kaldır&lt;/button&gt;` : &#39;&#39;}
+
+        &lt;/div&gt;
+
+      `).join(&#39;&#39;);
+
+    }
+
+
+
+    async function setApproval(profileId, approve) {
+
+      const { error } = await sb.from(&#39;profiles&#39;).update({ is_approved: approve }).eq(&#39;id&#39;, profileId);
+
+      if (error) return showToast(&#39;İşlem başarısız: &#39; + error.message, &#39;error&#39;);
+
+      showToast(approve ? &#39;Üye onaylandı!&#39; : &#39;Üyenin onayı kaldırıldı.&#39;);
+
+      await loadAdminPanel();
+
+    }
+
+
+
+    async function init() {
+
+      const missingConfig =
+
+        !SUPABASE_URL || SUPABASE_URL.includes(&#39;BURAYA_&#39;) ||
+
+        !SUPABASE_ANON_KEY || SUPABASE_ANON_KEY.includes(&#39;BURAYA_&#39;);
+
+
+
+      if (missingConfig) {
+
+        document.getElementById(&#39;config-warning&#39;).classList.remove(&#39;hidden&#39;);
+
+        return;
+
+      }
+
+
+
+      sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+      await loadMeta();
+
+      await loadCurrentSession();
+
+    }
+
+
+
+    init();
+
+  &lt;/script&gt;
+
+&lt;/body&gt;
+
+&lt;/html&gt;
