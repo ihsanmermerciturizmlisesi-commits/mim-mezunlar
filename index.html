@@ -20,7 +20,7 @@
 
   <style>
 
-    body { font-family: &#39;Inter&#39;, system-ui, -apple-system, sans-serif; }
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
 
     .tab-active { background-color: #0f766e; color: #ffffff; }
 
@@ -88,7 +88,7 @@
 
     <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
 
-      <div class="flex items-center gap-3 cursor-pointer" onclick="switchView(&#39;directory&#39;)">
+      <div class="flex items-center gap-3 cursor-pointer" onclick="switchView('directory')">
 
         <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-700 to-teal-500 text-white flex items-center justify-center font-extrabold text-sm shadow">
 
@@ -732,7 +732,7 @@
 
   <!-- MODAL: Mezun Profil Detayı -->
 
-  <div id="profile-modal" class="hidden fixed inset-0 z-40 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeModal(&#39;profile-modal&#39;)">
+  <div id="profile-modal" class="hidden fixed inset-0 z-40 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('profile-modal')">
 
     <div id="profile-modal-content" class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto"></div>
 
@@ -742,7 +742,7 @@
 
   <!-- MODAL: Yeni Forum Konusu -->
 
-  <div id="new-topic-modal" class="hidden fixed inset-0 z-40 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeModal(&#39;new-topic-modal&#39;)">
+  <div id="new-topic-modal" class="hidden fixed inset-0 z-40 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('new-topic-modal')">
 
     <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl">
 
@@ -750,7 +750,7 @@
 
         <h3 class="text-lg font-bold text-slate-900">Yeni Forum Konusu</h3>
 
-        <button onclick="closeModal(&#39;new-topic-modal&#39;)" class="text-slate-400 hover:text-slate-600 text-xl">&times;</button>
+        <button onclick="closeModal('new-topic-modal')" class="text-slate-400 hover:text-slate-600 text-xl">&times;</button>
 
       </div>
 
@@ -760,7 +760,7 @@
 
           <label class="block text-sm font-medium text-slate-700 mb-1">Başlık *</label>
 
-          <input type="text" id="topic-title" required placeholder="Örn: İstanbul&#39;da yaz sezonu mutfak ekibi arıyoruz" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+          <input type="text" id="topic-title" required placeholder="Örn: İstanbul'da yaz sezonu mutfak ekibi arıyoruz" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
 
         </div>
 
@@ -770,7 +770,7 @@
 
             <label class="block text-sm font-medium text-slate-700 mb-1">Bölüm (Opsiyonel)</label>
 
-            <select id="topic-dept" onchange="populateBranchSelect(&#39;topic-dept&#39;, &#39;topic-branch&#39;, true)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white"></select>
+            <select id="topic-dept" onchange="populateBranchSelect('topic-dept', 'topic-branch', true)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white"></select>
 
           </div>
 
@@ -804,7 +804,7 @@
 
   <!-- MODAL: Forum Konu Detayı ve Yorumlar -->
 
-  <div id="topic-detail-modal" class="hidden fixed inset-0 z-40 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeModal(&#39;topic-detail-modal&#39;)">
+  <div id="topic-detail-modal" class="hidden fixed inset-0 z-40 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('topic-detail-modal')">
 
     <div id="topic-detail-content" class="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto"></div>
 
@@ -832,31 +832,31 @@
 
     function esc(str) {
 
-      if (!str) return &#39;&#39;;
+      if (!str) return '';
 
       return String(str)
 
-        .replace(/&/g, &#39;&amp;&#39;)
+        .replace(/&/g, '&amp;')
 
-        .replace(/</g, &#39;&lt;&#39;)
+        .replace(/</g, '&lt;')
 
-        .replace(/>/g, &#39;&gt;&#39;)
+        .replace(/>/g, '&gt;')
 
-        .replace(/"/g, &#39;&quot;&#39;)
+        .replace(/"/g, '&quot;')
 
-        .replace(/&#39;/g, &#39;&#39;&#39;);
+        .replace(/'/g, ''');
 
     }
 
 
 
-    function avatarHtml(p, sizeClass = &#39;w-11 h-11&#39;, textClass = &#39;text-sm&#39;) {
+    function avatarHtml(p, sizeClass = 'w-11 h-11', textClass = 'text-sm') {
 
-      const initials = (p?.full_name || &#39;?&#39;).split(&#39; &#39;).map(w => w[0]).join(&#39;&#39;).slice(0, 2).toUpperCase();
+      const initials = (p?.full_name || '?').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
 
       if (p?.avatar_url) {
 
-        return `<img src="${esc(p.avatar_url)}" alt="${esc(p.full_name || &#39;Profil&#39;)}" class="${sizeClass} rounded-xl object-cover border border-slate-200 shrink-0" />`;
+        return `<img src="${esc(p.avatar_url)}" alt="${esc(p.full_name || 'Profil')}" class="${sizeClass} rounded-xl object-cover border border-slate-200 shrink-0" />`;
 
       }
 
@@ -868,9 +868,9 @@
 
     function updateAvatarPreview(url, fullName) {
 
-      const el = document.getElementById(&#39;prof-avatar-preview&#39;);
+      const el = document.getElementById('prof-avatar-preview');
 
-      const removeBtn = document.getElementById(&#39;prof-avatar-remove&#39;);
+      const removeBtn = document.getElementById('prof-avatar-remove');
 
       if (!el) return;
 
@@ -878,15 +878,15 @@
 
         el.innerHTML = `<img src="${esc(url)}" alt="Profil" class="w-full h-full object-cover" />`;
 
-        if (removeBtn) removeBtn.classList.remove(&#39;hidden&#39;);
+        if (removeBtn) removeBtn.classList.remove('hidden');
 
       } else {
 
-        const initials = (fullName || &#39;?&#39;).split(&#39; &#39;).map(w => w[0]).join(&#39;&#39;).slice(0, 2).toUpperCase();
+        const initials = (fullName || '?').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
 
         el.textContent = initials;
 
-        if (removeBtn) removeBtn.classList.add(&#39;hidden&#39;);
+        if (removeBtn) removeBtn.classList.add('hidden');
 
       }
 
@@ -902,27 +902,27 @@
 
       if (file.size > 2 * 1024 * 1024) {
 
-        e.target.value = &#39;&#39;;
+        e.target.value = '';
 
-        return showToast(&#39;Fotoğraf en fazla 2 MB olabilir.&#39;, &#39;error&#39;);
+        return showToast('Fotoğraf en fazla 2 MB olabilir.', 'error');
 
       }
 
-      const statusEl = document.getElementById(&#39;prof-avatar-status&#39;);
+      const statusEl = document.getElementById('prof-avatar-status');
 
-      statusEl.textContent = &#39;Yükleniyor...&#39;;
+      statusEl.textContent = 'Yükleniyor...';
 
-      statusEl.classList.remove(&#39;hidden&#39;);
+      statusEl.classList.remove('hidden');
 
 
 
-      const ext = (file.name.split(&#39;.&#39;).pop() || &#39;jpg&#39;).toLowerCase().replace(/[^a-z0-9]/g, &#39;&#39;);
+      const ext = (file.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '');
 
       const filePath = `${currentUser.id}/avatar.${ext}`;
 
 
 
-      const { error: upErr } = await sb.storage.from(&#39;avatars&#39;).upload(filePath, file, {
+      const { error: upErr } = await sb.storage.from('avatars').upload(filePath, file, {
 
         upsert: true,
 
@@ -934,15 +934,15 @@
 
       if (upErr) {
 
-        statusEl.classList.add(&#39;hidden&#39;);
+        statusEl.classList.add('hidden');
 
-        return showToast(&#39;Fotoğraf yüklenemedi: &#39; + upErr.message, &#39;error&#39;);
+        return showToast('Fotoğraf yüklenemedi: ' + upErr.message, 'error');
 
       }
 
 
 
-      const { data: pubData } = sb.storage.from(&#39;avatars&#39;).getPublicUrl(filePath);
+      const { data: pubData } = sb.storage.from('avatars').getPublicUrl(filePath);
 
       const publicUrl = `${pubData.publicUrl}?t=${Date.now()}`;
 
@@ -950,13 +950,13 @@
 
       if (currentProfile) {
 
-        const { error: dbErr } = await sb.from(&#39;profiles&#39;).update({ avatar_url: publicUrl }).eq(&#39;id&#39;, currentUser.id);
+        const { error: dbErr } = await sb.from('profiles').update({ avatar_url: publicUrl }).eq('id', currentUser.id);
 
         if (dbErr) {
 
-          statusEl.classList.add(&#39;hidden&#39;);
+          statusEl.classList.add('hidden');
 
-          return showToast(&#39;Fotoğraf kaydedilemedi: &#39; + dbErr.message, &#39;error&#39;);
+          return showToast('Fotoğraf kaydedilemedi: ' + dbErr.message, 'error');
 
         }
 
@@ -972,11 +972,11 @@
 
       updateAvatarPreview(publicUrl, currentProfile.full_name);
 
-      statusEl.textContent = &#39;Fotoğraf yüklendi!&#39;;
+      statusEl.textContent = 'Fotoğraf yüklendi!';
 
-      showToast(&#39;Profil fotoğrafınız güncellendi.&#39;);
+      showToast('Profil fotoğrafınız güncellendi.');
 
-      setTimeout(() => statusEl.classList.add(&#39;hidden&#39;), 2500);
+      setTimeout(() => statusEl.classList.add('hidden'), 2500);
 
     }
 
@@ -986,33 +986,33 @@
 
       if (!currentUser || !currentProfile) return;
 
-      const { error } = await sb.from(&#39;profiles&#39;).update({ avatar_url: null }).eq(&#39;id&#39;, currentUser.id);
+      const { error } = await sb.from('profiles').update({ avatar_url: null }).eq('id', currentUser.id);
 
-      if (error) return showToast(&#39;Fotoğraf kaldırılamadı: &#39; + error.message, &#39;error&#39;);
+      if (error) return showToast('Fotoğraf kaldırılamadı: ' + error.message, 'error');
 
       currentProfile.avatar_url = null;
 
-      document.getElementById(&#39;prof-avatar-input&#39;).value = &#39;&#39;;
+      document.getElementById('prof-avatar-input').value = '';
 
       updateAvatarPreview(null, currentProfile.full_name);
 
-      showToast(&#39;Profil fotoğrafı kaldırıldı.&#39;);
+      showToast('Profil fotoğrafı kaldırıldı.');
 
     }
 
 
 
-    function showToast(msg, type = &#39;success&#39;) {
+    function showToast(msg, type = 'success') {
 
-      const el = document.getElementById(&#39;toast&#39;);
+      const el = document.getElementById('toast');
 
       el.textContent = msg;
 
-      el.className = `fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl shadow-lg text-sm font-medium text-white max-w-sm ${type === &#39;error&#39; ? &#39;bg-rose-600&#39; : &#39;bg-teal-700&#39;}`;
+      el.className = `fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl shadow-lg text-sm font-medium text-white max-w-sm ${type === 'error' ? 'bg-rose-600' : 'bg-teal-700'}`;
 
-      el.classList.remove(&#39;hidden&#39;);
+      el.classList.remove('hidden');
 
-      setTimeout(() => el.classList.add(&#39;hidden&#39;), 3500);
+      setTimeout(() => el.classList.add('hidden'), 3500);
 
     }
 
@@ -1020,7 +1020,7 @@
 
     function closeModal(id) {
 
-      document.getElementById(id).classList.add(&#39;hidden&#39;);
+      document.getElementById(id).classList.add('hidden');
 
     }
 
@@ -1028,7 +1028,7 @@
 
     function getDeptName(id) {
 
-      return departments.find(d => d.id == id)?.name || &#39;Genel&#39;;
+      return departments.find(d => d.id == id)?.name || 'Genel';
 
     }
 
@@ -1036,7 +1036,7 @@
 
     function getBranchName(id) {
 
-      return branches.find(b => b.id == id)?.name || &#39;&#39;;
+      return branches.find(b => b.id == id)?.name || '';
 
     }
 
@@ -1048,7 +1048,7 @@
 
       if (!el) return;
 
-      el.innerHTML = includeAll ? &#39;<option value="">Tüm Bölümler</option>&#39; : &#39;<option value="">Bölüm Seçin</option>&#39;;
+      el.innerHTML = includeAll ? '<option value="">Tüm Bölümler</option>' : '<option value="">Bölüm Seçin</option>';
 
       departments.forEach(d => {
 
@@ -1068,7 +1068,7 @@
 
       if (!el) return;
 
-      el.innerHTML = includeAll ? &#39;<option value="">Tüm Alanlar</option>&#39; : &#39;<option value="">Alan / Dal Seçin</option>&#39;;
+      el.innerHTML = includeAll ? '<option value="">Tüm Alanlar</option>' : '<option value="">Alan / Dal Seçin</option>';
 
       const list = deptVal ? branches.filter(b => String(b.department_id) === String(deptVal)) : branches;
 
@@ -1084,15 +1084,15 @@
 
     function setAuthTab(tab) {
 
-      const isLogin = tab === &#39;login&#39;;
+      const isLogin = tab === 'login';
 
-      document.getElementById(&#39;login-form&#39;).classList.toggle(&#39;hidden&#39;, !isLogin);
+      document.getElementById('login-form').classList.toggle('hidden', !isLogin);
 
-      document.getElementById(&#39;register-form&#39;).classList.toggle(&#39;hidden&#39;, isLogin);
+      document.getElementById('register-form').classList.toggle('hidden', isLogin);
 
-      document.getElementById(&#39;auth-tab-login&#39;).className = `py-3 text-sm font-semibold transition ${isLogin ? &#39;tab-active&#39; : &#39;text-slate-600 hover:bg-slate-50&#39;}`;
+      document.getElementById('auth-tab-login').className = `py-3 text-sm font-semibold transition ${isLogin ? 'tab-active' : 'text-slate-600 hover:bg-slate-50'}`;
 
-      document.getElementById(&#39;auth-tab-register&#39;).className = `py-3 text-sm font-semibold transition ${!isLogin ? &#39;tab-active&#39; : &#39;text-slate-600 hover:bg-slate-50&#39;}`;
+      document.getElementById('auth-tab-register').className = `py-3 text-sm font-semibold transition ${!isLogin ? 'tab-active' : 'text-slate-600 hover:bg-slate-50'}`;
 
     }
 
@@ -1102,33 +1102,33 @@
 
       if (!currentUser) {
 
-        viewName = &#39;auth&#39;;
+        viewName = 'auth';
 
-      } else if (currentProfile && !currentProfile.is_approved && !currentProfile.is_admin && viewName !== &#39;profile&#39;) {
+      } else if (currentProfile && !currentProfile.is_approved && !currentProfile.is_admin && viewName !== 'profile') {
 
-        viewName = &#39;pending&#39;;
+        viewName = 'pending';
 
       }
 
 
 
-      [&#39;auth&#39;, &#39;pending&#39;, &#39;directory&#39;, &#39;forum&#39;, &#39;profile&#39;, &#39;admin&#39;].forEach(v => {
+      ['auth', 'pending', 'directory', 'forum', 'profile', 'admin'].forEach(v => {
 
-        document.getElementById(`view-${v}`).classList.toggle(&#39;hidden&#39;, v !== viewName);
+        document.getElementById(`view-${v}`).classList.toggle('hidden', v !== viewName);
 
       });
 
 
 
-      document.querySelectorAll(&#39;.nav-btn&#39;).forEach(btn => {
+      document.querySelectorAll('.nav-btn').forEach(btn => {
 
         const active = btn.dataset.view === viewName;
 
-        btn.classList.toggle(&#39;tab-active&#39;, active);
+        btn.classList.toggle('tab-active', active);
 
-        if (btn.id === &#39;admin-nav-btn&#39; && !active) {
+        if (btn.id === 'admin-nav-btn' && !active) {
 
-          btn.classList.add(&#39;bg-amber-50&#39;, &#39;text-amber-700&#39;);
+          btn.classList.add('bg-amber-50', 'text-amber-700');
 
         }
 
@@ -1136,13 +1136,13 @@
 
 
 
-      if (viewName === &#39;directory&#39;) loadDirectory();
+      if (viewName === 'directory') loadDirectory();
 
-      if (viewName === &#39;forum&#39;) loadForum();
+      if (viewName === 'forum') loadForum();
 
-      if (viewName === &#39;profile&#39;) fillProfileForm();
+      if (viewName === 'profile') fillProfileForm();
 
-      if (viewName === &#39;admin&#39;) loadAdminPanel();
+      if (viewName === 'admin') loadAdminPanel();
 
     }
 
@@ -1152,9 +1152,9 @@
 
       const [dRes, bRes] = await Promise.all([
 
-        sb.from(&#39;departments&#39;).select(&#39;*&#39;).order(&#39;id&#39;),
+        sb.from('departments').select('*').order('id'),
 
-        sb.from(&#39;branches&#39;).select(&#39;*&#39;).order(&#39;id&#39;)
+        sb.from('branches').select('*').order('id')
 
       ]);
 
@@ -1164,25 +1164,25 @@
 
 
 
-      populateDeptSelect(&#39;reg-dept&#39;, false);
+      populateDeptSelect('reg-dept', false);
 
-      populateBranchSelect(&#39;reg-dept&#39;, &#39;reg-branch&#39;, false);
+      populateBranchSelect('reg-dept', 'reg-branch', false);
 
-      populateDeptSelect(&#39;prof-dept&#39;, false);
+      populateDeptSelect('prof-dept', false);
 
-      populateBranchSelect(&#39;prof-dept&#39;, &#39;prof-branch&#39;, false);
+      populateBranchSelect('prof-dept', 'prof-branch', false);
 
-      populateDeptSelect(&#39;filter-dept&#39;, true);
+      populateDeptSelect('filter-dept', true);
 
-      populateBranchSelect(&#39;filter-dept&#39;, &#39;filter-branch&#39;, true);
+      populateBranchSelect('filter-dept', 'filter-branch', true);
 
-      populateDeptSelect(&#39;forum-filter-dept&#39;, true);
+      populateDeptSelect('forum-filter-dept', true);
 
-      populateBranchSelect(&#39;forum-filter-dept&#39;, &#39;forum-filter-branch&#39;, true);
+      populateBranchSelect('forum-filter-dept', 'forum-filter-branch', true);
 
-      populateDeptSelect(&#39;topic-dept&#39;, true);
+      populateDeptSelect('topic-dept', true);
 
-      populateBranchSelect(&#39;topic-dept&#39;, &#39;topic-branch&#39;, true);
+      populateBranchSelect('topic-dept', 'topic-branch', true);
 
     }
 
@@ -1198,9 +1198,9 @@
 
         currentProfile = null;
 
-        document.getElementById(&#39;main-nav&#39;).classList.add(&#39;hidden&#39;);
+        document.getElementById('main-nav').classList.add('hidden');
 
-        switchView(&#39;auth&#39;);
+        switchView('auth');
 
         return;
 
@@ -1210,17 +1210,17 @@
 
       currentUser = session.user;
 
-      const { data: prof } = await sb.from(&#39;profiles&#39;).select(&#39;*&#39;).eq(&#39;id&#39;, currentUser.id).single();
+      const { data: prof } = await sb.from('profiles').select('*').eq('id', currentUser.id).single();
 
       currentProfile = prof || null;
 
 
 
-      document.getElementById(&#39;main-nav&#39;).classList.remove(&#39;hidden&#39;);
+      document.getElementById('main-nav').classList.remove('hidden');
 
       const isAdmin = !!currentProfile?.is_admin;
 
-      document.getElementById(&#39;admin-nav-btn&#39;).classList.toggle(&#39;hidden&#39;, !isAdmin);
+      document.getElementById('admin-nav-btn').classList.toggle('hidden', !isAdmin);
 
 
 
@@ -1230,15 +1230,15 @@
 
       if (!currentProfile) {
 
-        switchView(&#39;profile&#39;);
+        switchView('profile');
 
       } else if (!currentProfile.is_approved && !currentProfile.is_admin) {
 
-        switchView(&#39;pending&#39;);
+        switchView('pending');
 
       } else {
 
-        switchView(&#39;directory&#39;);
+        switchView('directory');
 
       }
 
@@ -1250,15 +1250,15 @@
 
       e.preventDefault();
 
-      const email = document.getElementById(&#39;login-email&#39;).value.trim();
+      const email = document.getElementById('login-email').value.trim();
 
-      const password = document.getElementById(&#39;login-password&#39;).value;
+      const password = document.getElementById('login-password').value;
 
       const { error } = await sb.auth.signInWithPassword({ email, password });
 
-      if (error) return showToast(&#39;Giriş başarısız: &#39; + error.message, &#39;error&#39;);
+      if (error) return showToast('Giriş başarısız: ' + error.message, 'error');
 
-      showToast(&#39;Hoş geldiniz!&#39;);
+      showToast('Hoş geldiniz!');
 
       await loadCurrentSession();
 
@@ -1270,67 +1270,67 @@
 
       e.preventDefault();
 
-      const email = document.getElementById(&#39;reg-email&#39;).value.trim();
+      const email = document.getElementById('reg-email').value.trim();
 
-      const password = document.getElementById(&#39;reg-password&#39;).value;
+      const password = document.getElementById('reg-password').value;
 
 
 
       const { data, error } = await sb.auth.signUp({ email, password });
 
-      if (error) return showToast(&#39;Kayıt hatası: &#39; + error.message, &#39;error&#39;);
+      if (error) return showToast('Kayıt hatası: ' + error.message, 'error');
 
 
 
       const userId = data.user?.id;
 
-      if (!userId) return showToast(&#39;Lütfen e-posta adresinizi doğrulayın ve giriş yapın.&#39;);
+      if (!userId) return showToast('Lütfen e-posta adresinizi doğrulayın ve giriş yapın.');
 
 
 
       if (data.session) {
 
-        const { error: profErr } = await sb.from(&#39;profiles&#39;).insert({
+        const { error: profErr } = await sb.from('profiles').insert({
 
           id: userId,
 
-          full_name: document.getElementById(&#39;reg-name&#39;).value.trim(),
+          full_name: document.getElementById('reg-name').value.trim(),
 
-          graduation_year: parseInt(document.getElementById(&#39;reg-year&#39;).value, 10),
+          graduation_year: parseInt(document.getElementById('reg-year').value, 10),
 
-          department_id: parseInt(document.getElementById(&#39;reg-dept&#39;).value, 10),
+          department_id: parseInt(document.getElementById('reg-dept').value, 10),
 
-          branch_id: parseInt(document.getElementById(&#39;reg-branch&#39;).value, 10),
+          branch_id: parseInt(document.getElementById('reg-branch').value, 10),
 
-          phone: document.getElementById(&#39;reg-phone&#39;).value.trim(),
+          phone: document.getElementById('reg-phone').value.trim(),
 
-          contact_phone: document.getElementById(&#39;reg-contact-phone&#39;).value.trim(),
+          contact_phone: document.getElementById('reg-contact-phone').value.trim(),
 
           contact_email: email,
 
-          job_title: document.getElementById(&#39;reg-job&#39;).value.trim(),
+          job_title: document.getElementById('reg-job').value.trim(),
 
-          company: document.getElementById(&#39;reg-company&#39;).value.trim(),
+          company: document.getElementById('reg-company').value.trim(),
 
-          city: document.getElementById(&#39;reg-city&#39;).value.trim(),
+          city: document.getElementById('reg-city').value.trim(),
 
-          bio: document.getElementById(&#39;reg-bio&#39;).value.trim(),
+          bio: document.getElementById('reg-bio').value.trim(),
 
-          show_contact: document.getElementById(&#39;reg-show-contact&#39;).checked
+          show_contact: document.getElementById('reg-show-contact').checked
 
         });
 
-        if (profErr) return showToast(&#39;Profil kaydedilemedi: &#39; + profErr.message, &#39;error&#39;);
+        if (profErr) return showToast('Profil kaydedilemedi: ' + profErr.message, 'error');
 
-        showToast(&#39;Kaydınız alındı, yönetici onayı bekleniyor.&#39;);
+        showToast('Kaydınız alındı, yönetici onayı bekleniyor.');
 
         await loadCurrentSession();
 
       } else {
 
-        showToast(&#39;Kayıt oluşturuldu! E-postanızdaki onay linkine tıklayıp giriş yapın.&#39;);
+        showToast('Kayıt oluşturuldu! E-postanızdaki onay linkine tıklayıp giriş yapın.');
 
-        setAuthTab(&#39;login&#39;);
+        setAuthTab('login');
 
       }
 
@@ -1346,9 +1346,9 @@
 
       currentProfile = null;
 
-      document.getElementById(&#39;main-nav&#39;).classList.add(&#39;hidden&#39;);
+      document.getElementById('main-nav').classList.add('hidden');
 
-      switchView(&#39;auth&#39;);
+      switchView('auth');
 
     }
 
@@ -1358,37 +1358,37 @@
 
       if (!currentProfile) {
 
-        document.getElementById(&#39;prof-email&#39;).value = currentUser?.email || &#39;&#39;;
+        document.getElementById('prof-email').value = currentUser?.email || '';
 
         return;
 
       }
 
-      document.getElementById(&#39;prof-name&#39;).value = currentProfile.full_name || &#39;&#39;;
+      document.getElementById('prof-name').value = currentProfile.full_name || '';
 
-      document.getElementById(&#39;prof-year&#39;).value = currentProfile.graduation_year || &#39;&#39;;
+      document.getElementById('prof-year').value = currentProfile.graduation_year || '';
 
-      document.getElementById(&#39;prof-dept&#39;).value = currentProfile.department_id || &#39;&#39;;
+      document.getElementById('prof-dept').value = currentProfile.department_id || '';
 
-      populateBranchSelect(&#39;prof-dept&#39;, &#39;prof-branch&#39;, false);
+      populateBranchSelect('prof-dept', 'prof-branch', false);
 
-      document.getElementById(&#39;prof-branch&#39;).value = currentProfile.branch_id || &#39;&#39;;
+      document.getElementById('prof-branch').value = currentProfile.branch_id || '';
 
-      document.getElementById(&#39;prof-job&#39;).value = currentProfile.job_title || &#39;&#39;;
+      document.getElementById('prof-job').value = currentProfile.job_title || '';
 
-      document.getElementById(&#39;prof-company&#39;).value = currentProfile.company || &#39;&#39;;
+      document.getElementById('prof-company').value = currentProfile.company || '';
 
-      document.getElementById(&#39;prof-city&#39;).value = currentProfile.city || &#39;&#39;;
+      document.getElementById('prof-city').value = currentProfile.city || '';
 
-      document.getElementById(&#39;prof-phone&#39;).value = currentProfile.phone || &#39;&#39;;
+      document.getElementById('prof-phone').value = currentProfile.phone || '';
 
-      document.getElementById(&#39;prof-contact-phone&#39;).value = currentProfile.contact_phone || &#39;&#39;;
+      document.getElementById('prof-contact-phone').value = currentProfile.contact_phone || '';
 
-      document.getElementById(&#39;prof-email&#39;).value = currentProfile.contact_email || currentUser?.email || &#39;&#39;;
+      document.getElementById('prof-email').value = currentProfile.contact_email || currentUser?.email || '';
 
-      document.getElementById(&#39;prof-bio&#39;).value = currentProfile.bio || &#39;&#39;;
+      document.getElementById('prof-bio').value = currentProfile.bio || '';
 
-      document.getElementById(&#39;prof-show-contact&#39;).checked = !!currentProfile.show_contact;
+      document.getElementById('prof-show-contact').checked = !!currentProfile.show_contact;
 
       updateAvatarPreview(currentProfile.avatar_url, currentProfile.full_name);
 
@@ -1404,29 +1404,29 @@
 
         id: currentUser.id,
 
-        full_name: document.getElementById(&#39;prof-name&#39;).value.trim(),
+        full_name: document.getElementById('prof-name').value.trim(),
 
-        graduation_year: parseInt(document.getElementById(&#39;prof-year&#39;).value, 10),
+        graduation_year: parseInt(document.getElementById('prof-year').value, 10),
 
-        department_id: parseInt(document.getElementById(&#39;prof-dept&#39;).value, 10),
+        department_id: parseInt(document.getElementById('prof-dept').value, 10),
 
-        branch_id: parseInt(document.getElementById(&#39;prof-branch&#39;).value, 10),
+        branch_id: parseInt(document.getElementById('prof-branch').value, 10),
 
-        job_title: document.getElementById(&#39;prof-job&#39;).value.trim(),
+        job_title: document.getElementById('prof-job').value.trim(),
 
-        company: document.getElementById(&#39;prof-company&#39;).value.trim(),
+        company: document.getElementById('prof-company').value.trim(),
 
-        city: document.getElementById(&#39;prof-city&#39;).value.trim(),
+        city: document.getElementById('prof-city').value.trim(),
 
-        phone: document.getElementById(&#39;prof-phone&#39;).value.trim(),
+        phone: document.getElementById('prof-phone').value.trim(),
 
-        contact_phone: document.getElementById(&#39;prof-contact-phone&#39;).value.trim(),
+        contact_phone: document.getElementById('prof-contact-phone').value.trim(),
 
-        contact_email: document.getElementById(&#39;prof-email&#39;).value.trim(),
+        contact_email: document.getElementById('prof-email').value.trim(),
 
-        bio: document.getElementById(&#39;prof-bio&#39;).value.trim(),
+        bio: document.getElementById('prof-bio').value.trim(),
 
-        show_contact: document.getElementById(&#39;prof-show-contact&#39;).checked,
+        show_contact: document.getElementById('prof-show-contact').checked,
 
         avatar_url: currentProfile?.avatar_url || null
 
@@ -1436,15 +1436,15 @@
 
       const { error } = currentProfile
 
-        ? await sb.from(&#39;profiles&#39;).update(payload).eq(&#39;id&#39;, currentUser.id)
+        ? await sb.from('profiles').update(payload).eq('id', currentUser.id)
 
-        : await sb.from(&#39;profiles&#39;).insert(payload);
+        : await sb.from('profiles').insert(payload);
 
 
 
-      if (error) return showToast(&#39;Kaydedilemedi: &#39; + error.message, &#39;error&#39;);
+      if (error) return showToast('Kaydedilemedi: ' + error.message, 'error');
 
-      showToast(&#39;Profiliniz güncellendi.&#39;);
+      showToast('Profiliniz güncellendi.');
 
       await loadCurrentSession();
 
@@ -1456,17 +1456,17 @@
 
       const { data, error } = await sb
 
-        .from(&#39;profiles&#39;)
+        .from('profiles')
 
-        .select(&#39;*&#39;)
+        .select('*')
 
-        .eq(&#39;is_approved&#39;, true)
+        .eq('is_approved', true)
 
-        .order(&#39;graduation_year&#39;, { ascending: true });
+        .order('graduation_year', { ascending: true });
 
 
 
-      if (error) return showToast(&#39;Rehber yüklenemedi: &#39; + error.message, &#39;error&#39;);
+      if (error) return showToast('Rehber yüklenemedi: ' + error.message, 'error');
 
       allProfiles = data || [];
 
@@ -1478,13 +1478,13 @@
 
     function renderDirectory() {
 
-      const q = (document.getElementById(&#39;filter-search&#39;).value || &#39;&#39;).toLowerCase().trim();
+      const q = (document.getElementById('filter-search').value || '').toLowerCase().trim();
 
-      const dept = document.getElementById(&#39;filter-dept&#39;).value;
+      const dept = document.getElementById('filter-dept').value;
 
-      const branch = document.getElementById(&#39;filter-branch&#39;).value;
+      const branch = document.getElementById('filter-branch').value;
 
-      const year = document.getElementById(&#39;filter-year&#39;).value;
+      const year = document.getElementById('filter-year').value;
 
 
 
@@ -1498,7 +1498,7 @@
 
         if (q) {
 
-          const blob = `${p.full_name} ${p.job_title || &#39;&#39;} ${p.company || &#39;&#39;} ${p.city || &#39;&#39;} ${p.bio || &#39;&#39;}`.toLowerCase();
+          const blob = `${p.full_name} ${p.job_title || ''} ${p.company || ''} ${p.city || ''} ${p.bio || ''}`.toLowerCase();
 
           if (!blob.includes(q)) return false;
 
@@ -1510,9 +1510,9 @@
 
 
 
-      document.getElementById(&#39;dir-count&#39;).textContent = `${filtered.length} mezun`;
+      document.getElementById('dir-count').textContent = `${filtered.length} mezun`;
 
-      const grid = document.getElementById(&#39;directory-grid&#39;);
+      const grid = document.getElementById('directory-grid');
 
 
 
@@ -1530,19 +1530,19 @@
 
         return `
 
-          <div onclick="openProfileModal(&#39;${p.id}&#39;)" class="bg-white rounded-2xl border border-slate-200 p-5 hover:border-teal-400 hover:shadow-md transition cursor-pointer flex flex-col gap-3">
+          <div onclick="openProfileModal('${p.id}')" class="bg-white rounded-2xl border border-slate-200 p-5 hover:border-teal-400 hover:shadow-md transition cursor-pointer flex flex-col gap-3">
 
             <div class="flex items-start justify-between gap-3">
 
               <div class="flex items-center gap-3">
 
-                ${avatarHtml(p, &#39;w-12 h-12&#39;, &#39;text-sm&#39;)}
+                ${avatarHtml(p, 'w-12 h-12', 'text-sm')}
 
                 <div>
 
                   <h3 class="font-bold text-slate-900 text-sm">${esc(p.full_name)}</h3>
 
-                  <p class="text-xs text-slate-500">${esc(p.job_title || &#39;Mezun&#39;)}${p.company ? &#39; · &#39; + esc(p.company) : &#39;&#39;}</p>
+                  <p class="text-xs text-slate-500">${esc(p.job_title || 'Mezun')}${p.company ? ' · ' + esc(p.company) : ''}</p>
 
                 </div>
 
@@ -1556,17 +1556,17 @@
 
               <span class="px-2 py-0.5 rounded-md bg-teal-50 text-teal-700 text-xs font-medium">${esc(getDeptName(p.department_id))}</span>
 
-              ${p.branch_id ? `<span class="px-2 py-0.5 rounded-md bg-sky-50 text-sky-700 text-xs font-medium">${esc(getBranchName(p.branch_id))}</span>` : &#39;&#39;}
+              ${p.branch_id ? `<span class="px-2 py-0.5 rounded-md bg-sky-50 text-sky-700 text-xs font-medium">${esc(getBranchName(p.branch_id))}</span>` : ''}
 
             </div>
 
-            ${p.city ? `<p class="text-xs text-slate-500">📍 ${esc(p.city)}</p>` : &#39;&#39;}
+            ${p.city ? `<p class="text-xs text-slate-500">📍 ${esc(p.city)}</p>` : ''}
 
           </div>
 
         `;
 
-      }).join(&#39;&#39;);
+      }).join('');
 
     }
 
@@ -1584,25 +1584,25 @@
 
 
 
-      document.getElementById(&#39;profile-modal-content&#39;).innerHTML = `
+      document.getElementById('profile-modal-content').innerHTML = `
 
         <div class="flex items-start justify-between gap-3 mb-4">
 
           <div class="flex items-center gap-3">
 
-            ${avatarHtml(p, &#39;w-16 h-16&#39;, &#39;text-xl&#39;)}
+            ${avatarHtml(p, 'w-16 h-16', 'text-xl')}
 
             <div>
 
               <h3 class="text-xl font-bold text-slate-900">${esc(p.full_name)}</h3>
 
-              <p class="text-sm text-slate-600">${esc(p.job_title || &#39;Mezun&#39;)}${p.company ? &#39; · &#39; + esc(p.company) : &#39;&#39;}</p>
+              <p class="text-sm text-slate-600">${esc(p.job_title || 'Mezun')}${p.company ? ' · ' + esc(p.company) : ''}</p>
 
             </div>
 
           </div>
 
-          <button onclick="closeModal(&#39;profile-modal&#39;)" class="text-slate-400 hover:text-slate-600 text-2xl leading-none">&times;</button>
+          <button onclick="closeModal('profile-modal')" class="text-slate-400 hover:text-slate-600 text-2xl leading-none">&times;</button>
 
         </div>
 
@@ -1614,15 +1614,15 @@
 
           <span class="px-2.5 py-1 rounded-lg bg-teal-50 text-teal-700 text-xs font-semibold">${esc(getDeptName(p.department_id))}</span>
 
-          ${p.branch_id ? `<span class="px-2.5 py-1 rounded-lg bg-sky-50 text-sky-700 text-xs font-semibold">${esc(getBranchName(p.branch_id))}</span>` : &#39;&#39;}
+          ${p.branch_id ? `<span class="px-2.5 py-1 rounded-lg bg-sky-50 text-sky-700 text-xs font-semibold">${esc(getBranchName(p.branch_id))}</span>` : ''}
 
-          ${p.city ? `<span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 text-xs font-semibold">📍 ${esc(p.city)}</span>` : &#39;&#39;}
+          ${p.city ? `<span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 text-xs font-semibold">📍 ${esc(p.city)}</span>` : ''}
 
         </div>
 
 
 
-        ${p.bio ? `<div class="bg-slate-50 rounded-xl p-4 text-sm text-slate-700 leading-relaxed mb-4">${esc(p.bio)}</div>` : &#39;&#39;}
+        ${p.bio ? `<div class="bg-slate-50 rounded-xl p-4 text-sm text-slate-700 leading-relaxed mb-4">${esc(p.bio)}</div>` : ''}
 
 
 
@@ -1632,19 +1632,19 @@
 
           ${canSeeContact ? `
 
-            ${p.contact_phone ? `<p><span class="text-slate-500">İletişim Telefonu:</span> <a class="text-teal-700 font-medium" href="tel:${esc(p.contact_phone)}">${esc(p.contact_phone)}</a></p>` : &#39;&#39;}
+            ${p.contact_phone ? `<p><span class="text-slate-500">İletişim Telefonu:</span> <a class="text-teal-700 font-medium" href="tel:${esc(p.contact_phone)}">${esc(p.contact_phone)}</a></p>` : ''}
 
-            ${p.contact_email ? `<p><span class="text-slate-500">E-posta:</span> <a class="text-teal-700 font-medium" href="mailto:${esc(p.contact_email)}">${esc(p.contact_email)}</a></p>` : &#39;&#39;}
+            ${p.contact_email ? `<p><span class="text-slate-500">E-posta:</span> <a class="text-teal-700 font-medium" href="mailto:${esc(p.contact_email)}">${esc(p.contact_email)}</a></p>` : ''}
 
           ` : `<p class="text-xs text-slate-500">Bu mezun iletişim bilgilerini gizlemeyi tercih etmiş.</p>`}
 
-          ${canSeePrivatePhone && p.phone ? `<p class="text-xs text-amber-700 bg-amber-50 px-3 py-2 rounded-lg">Kayıt Telefonu (Gizli): ${esc(p.phone)}</p>` : &#39;&#39;}
+          ${canSeePrivatePhone && p.phone ? `<p class="text-xs text-amber-700 bg-amber-50 px-3 py-2 rounded-lg">Kayıt Telefonu (Gizli): ${esc(p.phone)}</p>` : ''}
 
         </div>
 
       `;
 
-      document.getElementById(&#39;profile-modal&#39;).classList.remove(&#39;hidden&#39;);
+      document.getElementById('profile-modal').classList.remove('hidden');
 
     }
 
@@ -1654,15 +1654,15 @@
 
       const { data, error } = await sb
 
-        .from(&#39;forum_topics&#39;)
+        .from('forum_topics')
 
-        .select(&#39;*, profiles(full_name, graduation_year), forum_replies(count)&#39;)
+        .select('*, profiles(full_name, graduation_year), forum_replies(count)')
 
-        .order(&#39;created_at&#39;, { ascending: false });
+        .order('created_at', { ascending: false });
 
 
 
-      if (error) return showToast(&#39;Forum yüklenemedi: &#39; + error.message, &#39;error&#39;);
+      if (error) return showToast('Forum yüklenemedi: ' + error.message, 'error');
 
       allTopics = data || [];
 
@@ -1674,9 +1674,9 @@
 
     function renderForum() {
 
-      const dept = document.getElementById(&#39;forum-filter-dept&#39;).value;
+      const dept = document.getElementById('forum-filter-dept').value;
 
-      const branch = document.getElementById(&#39;forum-filter-branch&#39;).value;
+      const branch = document.getElementById('forum-filter-branch').value;
 
 
 
@@ -1692,7 +1692,7 @@
 
 
 
-      const list = document.getElementById(&#39;forum-list&#39;);
+      const list = document.getElementById('forum-list');
 
       if (filtered.length === 0) {
 
@@ -1708,7 +1708,7 @@
 
         const replyCount = t.forum_replies?.[0]?.count || 0;
 
-        const dateStr = new Date(t.created_at).toLocaleDateString(&#39;tr-TR&#39;);
+        const dateStr = new Date(t.created_at).toLocaleDateString('tr-TR');
 
         return `
 
@@ -1720,9 +1720,9 @@
 
                 <div class="flex flex-wrap gap-1.5 mb-2">
 
-                  <span class="px-2 py-0.5 rounded-md bg-teal-50 text-teal-700 text-xs font-medium">${esc(t.department_id ? getDeptName(t.department_id) : &#39;Genel&#39;)}</span>
+                  <span class="px-2 py-0.5 rounded-md bg-teal-50 text-teal-700 text-xs font-medium">${esc(t.department_id ? getDeptName(t.department_id) : 'Genel')}</span>
 
-                  ${t.branch_id ? `<span class="px-2 py-0.5 rounded-md bg-sky-50 text-sky-700 text-xs font-medium">${esc(getBranchName(t.branch_id))}</span>` : &#39;&#39;}
+                  ${t.branch_id ? `<span class="px-2 py-0.5 rounded-md bg-sky-50 text-sky-700 text-xs font-medium">${esc(getBranchName(t.branch_id))}</span>` : ''}
 
                 </div>
 
@@ -1738,7 +1738,7 @@
 
             <div class="mt-3 pt-3 border-t border-slate-100 text-xs text-slate-500 flex justify-between">
 
-              <span>${esc(t.profiles?.full_name || &#39;Mezun&#39;)} (${esc(t.profiles?.graduation_year || &#39;&#39;)})</span>
+              <span>${esc(t.profiles?.full_name || 'Mezun')} (${esc(t.profiles?.graduation_year || '')})</span>
 
               <span>${dateStr}</span>
 
@@ -1748,7 +1748,7 @@
 
         `;
 
-      }).join(&#39;&#39;);
+      }).join('');
 
     }
 
@@ -1756,11 +1756,11 @@
 
     function openNewTopicModal() {
 
-      document.getElementById(&#39;topic-title&#39;).value = &#39;&#39;;
+      document.getElementById('topic-title').value = '';
 
-      document.getElementById(&#39;topic-content&#39;).value = &#39;&#39;;
+      document.getElementById('topic-content').value = '';
 
-      document.getElementById(&#39;new-topic-modal&#39;).classList.remove(&#39;hidden&#39;);
+      document.getElementById('new-topic-modal').classList.remove('hidden');
 
     }
 
@@ -1770,11 +1770,11 @@
 
       e.preventDefault();
 
-      const dept = document.getElementById(&#39;topic-dept&#39;).value;
+      const dept = document.getElementById('topic-dept').value;
 
-      const branch = document.getElementById(&#39;topic-branch&#39;).value;
+      const branch = document.getElementById('topic-branch').value;
 
-      const { error } = await sb.from(&#39;forum_topics&#39;).insert({
+      const { error } = await sb.from('forum_topics').insert({
 
         author_id: currentUser.id,
 
@@ -1782,17 +1782,17 @@
 
         branch_id: branch ? parseInt(branch, 10) : null,
 
-        title: document.getElementById(&#39;topic-title&#39;).value.trim(),
+        title: document.getElementById('topic-title').value.trim(),
 
-        content: document.getElementById(&#39;topic-content&#39;).value.trim()
+        content: document.getElementById('topic-content').value.trim()
 
       });
 
-      if (error) return showToast(&#39;Konu açılamadı: &#39; + error.message, &#39;error&#39;);
+      if (error) return showToast('Konu açılamadı: ' + error.message, 'error');
 
-      closeModal(&#39;new-topic-modal&#39;);
+      closeModal('new-topic-modal');
 
-      showToast(&#39;Konu yayınlandı.&#39;);
+      showToast('Konu yayınlandı.');
 
       await loadForum();
 
@@ -1810,13 +1810,13 @@
 
       const { data: replies } = await sb
 
-        .from(&#39;forum_replies&#39;)
+        .from('forum_replies')
 
-        .select(&#39;*, profiles(full_name, graduation_year)&#39;)
+        .select('*, profiles(full_name, graduation_year)')
 
-        .eq(&#39;topic_id&#39;, topicId)
+        .eq('topic_id', topicId)
 
-        .order(&#39;created_at&#39;, { ascending: true });
+        .order('created_at', { ascending: true });
 
 
 
@@ -1824,7 +1824,7 @@
 
 
 
-      document.getElementById(&#39;topic-detail-content&#39;).innerHTML = `
+      document.getElementById('topic-detail-content').innerHTML = `
 
         <div class="flex items-start justify-between gap-3 mb-3">
 
@@ -1832,19 +1832,19 @@
 
             <div class="flex flex-wrap gap-1.5 mb-2">
 
-              <span class="px-2 py-0.5 rounded-md bg-teal-50 text-teal-700 text-xs font-medium">${esc(topic.department_id ? getDeptName(topic.department_id) : &#39;Genel&#39;)}</span>
+              <span class="px-2 py-0.5 rounded-md bg-teal-50 text-teal-700 text-xs font-medium">${esc(topic.department_id ? getDeptName(topic.department_id) : 'Genel')}</span>
 
-              ${topic.branch_id ? `<span class="px-2 py-0.5 rounded-md bg-sky-50 text-sky-700 text-xs font-medium">${esc(getBranchName(topic.branch_id))}</span>` : &#39;&#39;}
+              ${topic.branch_id ? `<span class="px-2 py-0.5 rounded-md bg-sky-50 text-sky-700 text-xs font-medium">${esc(getBranchName(topic.branch_id))}</span>` : ''}
 
             </div>
 
             <h3 class="text-xl font-bold text-slate-900">${esc(topic.title)}</h3>
 
-            <p class="text-xs text-slate-500 mt-1">${esc(topic.profiles?.full_name || &#39;Mezun&#39;)} (${esc(topic.profiles?.graduation_year || &#39;&#39;)}) · ${new Date(topic.created_at).toLocaleString(&#39;tr-TR&#39;)}</p>
+            <p class="text-xs text-slate-500 mt-1">${esc(topic.profiles?.full_name || 'Mezun')} (${esc(topic.profiles?.graduation_year || '')}) · ${new Date(topic.created_at).toLocaleString('tr-TR')}</p>
 
           </div>
 
-          <button onclick="closeModal(&#39;topic-detail-modal&#39;)" class="text-slate-400 hover:text-slate-600 text-2xl leading-none">&times;</button>
+          <button onclick="closeModal('topic-detail-modal')" class="text-slate-400 hover:text-slate-600 text-2xl leading-none">&times;</button>
 
         </div>
 
@@ -1854,7 +1854,7 @@
 
 
 
-        ${canDeleteTopic ? `<button onclick="deleteTopic(${topic.id})" class="mb-4 text-xs text-rose-600 hover:underline font-medium">Bu konuyu sil</button>` : &#39;&#39;}
+        ${canDeleteTopic ? `<button onclick="deleteTopic(${topic.id})" class="mb-4 text-xs text-rose-600 hover:underline font-medium">Bu konuyu sil</button>` : ''}
 
 
 
@@ -1870,9 +1870,9 @@
 
                 <div class="flex justify-between items-center text-xs text-slate-500 mb-1">
 
-                  <span class="font-semibold text-slate-700">${esc(r.profiles?.full_name || &#39;Mezun&#39;)} (${esc(r.profiles?.graduation_year || &#39;&#39;)})</span>
+                  <span class="font-semibold text-slate-700">${esc(r.profiles?.full_name || 'Mezun')} (${esc(r.profiles?.graduation_year || '')})</span>
 
-                  <span>${new Date(r.created_at).toLocaleString(&#39;tr-TR&#39;)}</span>
+                  <span>${new Date(r.created_at).toLocaleString('tr-TR')}</span>
 
                 </div>
 
@@ -1880,7 +1880,7 @@
 
               </div>
 
-            `).join(&#39;&#39;)}
+            `).join('')}
 
           </div>
 
@@ -1898,7 +1898,7 @@
 
       `;
 
-      document.getElementById(&#39;topic-detail-modal&#39;).classList.remove(&#39;hidden&#39;);
+      document.getElementById('topic-detail-modal').classList.remove('hidden');
 
     }
 
@@ -1908,9 +1908,9 @@
 
       e.preventDefault();
 
-      const input = document.getElementById(&#39;reply-input&#39;);
+      const input = document.getElementById('reply-input');
 
-      const { error } = await sb.from(&#39;forum_replies&#39;).insert({
+      const { error } = await sb.from('forum_replies').insert({
 
         topic_id: topicId,
 
@@ -1920,9 +1920,9 @@
 
       });
 
-      if (error) return showToast(&#39;Yorum eklenemedi: &#39; + error.message, &#39;error&#39;);
+      if (error) return showToast('Yorum eklenemedi: ' + error.message, 'error');
 
-      showToast(&#39;Yorum eklendi.&#39;);
+      showToast('Yorum eklendi.');
 
       await loadForum();
 
@@ -1934,15 +1934,15 @@
 
     async function deleteTopic(topicId) {
 
-      if (!confirm(&#39;Bu konuyu ve yorumlarını silmek istediğinize emin misiniz?&#39;)) return;
+      if (!confirm('Bu konuyu ve yorumlarını silmek istediğinize emin misiniz?')) return;
 
-      const { error } = await sb.from(&#39;forum_topics&#39;).delete().eq(&#39;id&#39;, topicId);
+      const { error } = await sb.from('forum_topics').delete().eq('id', topicId);
 
-      if (error) return showToast(&#39;Silinemedi: &#39; + error.message, &#39;error&#39;);
+      if (error) return showToast('Silinemedi: ' + error.message, 'error');
 
-      closeModal(&#39;topic-detail-modal&#39;);
+      closeModal('topic-detail-modal');
 
-      showToast(&#39;Konu silindi.&#39;);
+      showToast('Konu silindi.');
 
       await loadForum();
 
@@ -1954,23 +1954,23 @@
 
       const { count } = await sb
 
-        .from(&#39;profiles&#39;)
+        .from('profiles')
 
-        .select(&#39;id&#39;, { count: &#39;exact&#39;, head: true })
+        .select('id', { count: 'exact', head: true })
 
-        .eq(&#39;is_approved&#39;, false);
+        .eq('is_approved', false);
 
-      const badge = document.getElementById(&#39;pending-badge&#39;);
+      const badge = document.getElementById('pending-badge');
 
       if (count && count > 0) {
 
         badge.textContent = count;
 
-        badge.classList.remove(&#39;hidden&#39;);
+        badge.classList.remove('hidden');
 
       } else {
 
-        badge.classList.add(&#39;hidden&#39;);
+        badge.classList.add('hidden');
 
       }
 
@@ -1982,15 +1982,15 @@
 
       const { data, error } = await sb
 
-        .from(&#39;profiles&#39;)
+        .from('profiles')
 
-        .select(&#39;*&#39;)
+        .select('*')
 
-        .order(&#39;created_at&#39;, { ascending: false });
+        .order('created_at', { ascending: false });
 
 
 
-      if (error) return showToast(&#39;Liste yüklenemedi: &#39; + error.message, &#39;error&#39;);
+      if (error) return showToast('Liste yüklenemedi: ' + error.message, 'error');
 
       const pending = (data || []).filter(p => !p.is_approved);
 
@@ -2002,7 +2002,7 @@
 
 
 
-      document.getElementById(&#39;admin-pending-list&#39;).innerHTML = pending.length === 0
+      document.getElementById('admin-pending-list').innerHTML = pending.length === 0
 
         ? `<div class="bg-white rounded-2xl border border-slate-200 p-6 text-sm text-slate-500">Şu an onay bekleyen yeni başvuru yok.</div>`
 
@@ -2016,21 +2016,21 @@
 
               <div class="text-xs text-slate-600">${esc(getDeptName(p.department_id))} · ${esc(getBranchName(p.branch_id))}</div>
 
-              <div class="text-xs text-slate-600">Tel: <strong>${esc(p.phone || &#39;-&#39;)}</strong> · Mail: <strong>${esc(p.contact_email || &#39;-&#39;)}</strong></div>
+              <div class="text-xs text-slate-600">Tel: <strong>${esc(p.phone || '-')}</strong> · Mail: <strong>${esc(p.contact_email || '-')}</strong></div>
 
-              ${(p.job_title || p.company || p.city) ? `<div class="text-xs text-slate-500">${esc(p.job_title || &#39;&#39;)} ${esc(p.company || &#39;&#39;)} ${esc(p.city || &#39;&#39;)}</div>` : &#39;&#39;}
+              ${(p.job_title || p.company || p.city) ? `<div class="text-xs text-slate-500">${esc(p.job_title || '')} ${esc(p.company || '')} ${esc(p.city || '')}</div>` : ''}
 
             </div>
 
-            <button onclick="setApproval(&#39;${p.id}&#39;, true)" class="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-semibold shrink-0 transition">Onayla</button>
+            <button onclick="setApproval('${p.id}', true)" class="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-semibold shrink-0 transition">Onayla</button>
 
           </div>
 
-        `).join(&#39;&#39;);
+        `).join('');
 
 
 
-      document.getElementById(&#39;admin-approved-list&#39;).innerHTML = approved.map(p => `
+      document.getElementById('admin-approved-list').innerHTML = approved.map(p => `
 
         <div class="bg-white rounded-xl border border-slate-200 p-3 flex items-center justify-between gap-3">
 
@@ -2040,15 +2040,15 @@
 
             <span class="text-xs text-slate-500 ml-1">(${esc(p.graduation_year)} · ${esc(getBranchName(p.branch_id))})</span>
 
-            ${p.is_admin ? `<span class="ml-2 px-2 py-0.5 rounded bg-purple-100 text-purple-700 text-xs font-semibold">Yönetici</span>` : &#39;&#39;}
+            ${p.is_admin ? `<span class="ml-2 px-2 py-0.5 rounded bg-purple-100 text-purple-700 text-xs font-semibold">Yönetici</span>` : ''}
 
           </div>
 
-          ${!p.is_admin ? `<button onclick="setApproval(&#39;${p.id}&#39;, false)" class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-rose-50 hover:text-rose-700 text-slate-600 text-xs font-medium transition">Onayı Kaldır</button>` : &#39;&#39;}
+          ${!p.is_admin ? `<button onclick="setApproval('${p.id}', false)" class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-rose-50 hover:text-rose-700 text-slate-600 text-xs font-medium transition">Onayı Kaldır</button>` : ''}
 
         </div>
 
-      `).join(&#39;&#39;);
+      `).join('');
 
     }
 
@@ -2056,11 +2056,11 @@
 
     async function setApproval(profileId, approve) {
 
-      const { error } = await sb.from(&#39;profiles&#39;).update({ is_approved: approve }).eq(&#39;id&#39;, profileId);
+      const { error } = await sb.from('profiles').update({ is_approved: approve }).eq('id', profileId);
 
-      if (error) return showToast(&#39;İşlem başarısız: &#39; + error.message, &#39;error&#39;);
+      if (error) return showToast('İşlem başarısız: ' + error.message, 'error');
 
-      showToast(approve ? &#39;Üye onaylandı!&#39; : &#39;Üyenin onayı kaldırıldı.&#39;);
+      showToast(approve ? 'Üye onaylandı!' : 'Üyenin onayı kaldırıldı.');
 
       await loadAdminPanel();
 
@@ -2072,15 +2072,15 @@
 
       const missingConfig =
 
-        !SUPABASE_URL || SUPABASE_URL.includes(&#39;BURAYA_&#39;) ||
+        !SUPABASE_URL || SUPABASE_URL.includes('BURAYA_') ||
 
-        !SUPABASE_ANON_KEY || SUPABASE_ANON_KEY.includes(&#39;BURAYA_&#39;);
+        !SUPABASE_ANON_KEY || SUPABASE_ANON_KEY.includes('BURAYA_');
 
 
 
       if (missingConfig) {
 
-        document.getElementById(&#39;config-warning&#39;).classList.remove(&#39;hidden&#39;);
+        document.getElementById('config-warning').classList.remove('hidden');
 
         return;
 
