@@ -1,24 +1,24 @@
-&lt;!DOCTYPE html&gt;
+<!DOCTYPE html>
 
-&lt;html lang=&quot;tr&quot;&gt;
+<html lang="tr">
 
-&lt;head&gt;
+<head>
 
-  &lt;meta charset=&quot;UTF-8&quot; /&gt;
+  <meta charset="UTF-8" />
 
-  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot; /&gt;
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  &lt;title&gt;MİM Turizm MTAL Mezun Ağı (1994)&lt;/title&gt;
+  <title>MİM Turizm MTAL Mezun Ağı (1994)</title>
 
-  &lt;script src=&quot;https://cdn.tailwindcss.com&quot;&gt;&lt;/script&gt;
+  <script src="https://cdn.tailwindcss.com"></script>
 
-  &lt;script src=&quot;https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2&quot;&gt;&lt;/script&gt;
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-  &lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;&gt;
+  <link rel="preconnect" href="https://fonts.googleapis.com">
 
-  &lt;link href=&quot;https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  &lt;style&gt;
+  <style>
 
     body { font-family: &#39;Inter&#39;, system-ui, -apple-system, sans-serif; }
 
@@ -28,87 +28,87 @@
 
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
-  &lt;/style&gt;
+  </style>
 
-&lt;/head&gt;
+</head>
 
-&lt;body class=&quot;bg-slate-50 text-slate-800 min-h-screen flex flex-col&quot;&gt;
-
-
-
-  &lt;!-- ÜST AYAR: BURAYA SUPABASE BİLGİLERİNİZİ YAPIŞTIRIN --&gt;
-
-  &lt;script&gt;
-
-    const SUPABASE_URL = &quot;https://xnzuoyewqywvndfzscgh.supabase.co&quot;;
-
-    const SUPABASE_ANON_KEY = &quot;sb_publishable_4wAprf3f03ETnOCmp-THww_35V_2jZ8&quot;;
-
-  &lt;/script&gt;
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
 
 
 
-  &lt;!-- Yapılandırma Eksik Uyarısı --&gt;
+  <!-- ÜST AYAR: BURAYA SUPABASE BİLGİLERİNİZİ YAPIŞTIRIN -->
 
-  &lt;div id=&quot;config-warning&quot; class=&quot;hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4&quot;&gt;
+  <script>
 
-    &lt;div class=&quot;bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200&quot;&gt;
+    const SUPABASE_URL = "https://xnzuoyewqywvndfzscgh.supabase.co";
 
-      &lt;h2 class=&quot;text-xl font-bold text-slate-900 mb-2&quot;&gt;Supabase Bağlantısı Bekleniyor&lt;/h2&gt;
+    const SUPABASE_ANON_KEY = "sb_publishable_4wAprf3f03ETnOCmp-THww_35V_2jZ8";
 
-      &lt;p class=&quot;text-sm text-slate-600 mb-4 leading-relaxed&quot;&gt;
-
-        Bu dosya hazır! Çalışması için &lt;code&gt;index.html&lt;/code&gt; dosyasını bir metin editörüyle (Not Defteri gibi) açıp en üstteki iki satıra Supabase bilgilerinizi yapıştırmanız gerekiyor:
-
-      &lt;/p&gt;
-
-      &lt;div class=&quot;bg-slate-900 text-teal-300 text-xs rounded-xl p-4 font-mono overflow-x-auto mb-4&quot;&gt;
-
-        const SUPABASE_URL = &quot;https://xxxxx.supabase.co&quot;;&lt;br/&gt;
-
-        const SUPABASE_ANON_KEY = &quot;eyJ... veya sb_publishable_...&quot;;
-
-      &lt;/div&gt;
-
-      &lt;p class=&quot;text-xs text-slate-500&quot;&gt;
-
-        Bu bilgileri Supabase panelinde &lt;strong&gt;Project Settings → API&lt;/strong&gt; (veya üstteki &lt;strong&gt;Connect&lt;/strong&gt;) bölümünden alabilirsiniz. Gizli (&lt;code&gt;service_role&lt;/code&gt; / &lt;code&gt;secret&lt;/code&gt;) anahtarını &lt;strong&gt;kullanmayın&lt;/strong&gt;.
-
-      &lt;/p&gt;
-
-    &lt;/div&gt;
-
-  &lt;/div&gt;
+  </script>
 
 
 
-  &lt;!-- Üst Menü (Header) --&gt;
+  <!-- Yapılandırma Eksik Uyarısı -->
 
-  &lt;header class=&quot;bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm&quot;&gt;
+  <div id="config-warning" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
 
-    &lt;div class=&quot;max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3&quot;&gt;
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200">
 
-      &lt;div class=&quot;flex items-center gap-3 cursor-pointer&quot; onclick=&quot;switchView(&#39;directory&#39;)&quot;&gt;
+      <h2 class="text-xl font-bold text-slate-900 mb-2">Supabase Bağlantısı Bekleniyor</h2>
 
-        &lt;div class=&quot;w-10 h-10 rounded-xl bg-gradient-to-br from-teal-700 to-teal-500 text-white flex items-center justify-center font-extrabold text-sm shadow&quot;&gt;
+      <p class="text-sm text-slate-600 mb-4 leading-relaxed">
+
+        Bu dosya hazır! Çalışması için <code>index.html</code> dosyasını bir metin editörüyle (Not Defteri gibi) açıp en üstteki iki satıra Supabase bilgilerinizi yapıştırmanız gerekiyor:
+
+      </p>
+
+      <div class="bg-slate-900 text-teal-300 text-xs rounded-xl p-4 font-mono overflow-x-auto mb-4">
+
+        const SUPABASE_URL = "https://xxxxx.supabase.co";<br/>
+
+        const SUPABASE_ANON_KEY = "eyJ... veya sb_publishable_...";
+
+      </div>
+
+      <p class="text-xs text-slate-500">
+
+        Bu bilgileri Supabase panelinde <strong>Project Settings → API</strong> (veya üstteki <strong>Connect</strong>) bölümünden alabilirsiniz. Gizli (<code>service_role</code> / <code>secret</code>) anahtarını <strong>kullanmayın</strong>.
+
+      </p>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- Üst Menü (Header) -->
+
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+
+      <div class="flex items-center gap-3 cursor-pointer" onclick="switchView(&#39;directory&#39;)">
+
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-700 to-teal-500 text-white flex items-center justify-center font-extrabold text-sm shadow">
 
           1994
 
-        &lt;/div&gt;
+        </div>
 
-        &lt;div&gt;
+        <div>
 
-          &lt;h1 class=&quot;font-bold text-slate-900 text-sm sm:text-base leading-tight&quot;&gt;
+          <h1 class="font-bold text-slate-900 text-sm sm:text-base leading-tight">
 
             Mehmet İhsan Mermerci Turizm MTAL
 
-          &lt;/h1&gt;
+          </h1>
 
-          &lt;p class=&quot;text-xs text-slate-500&quot;&gt;Zeytinburnu · Mezun Takip ve Forum Ağı&lt;/p&gt;
+          <p class="text-xs text-slate-500">Zeytinburnu · Mezun Takip ve Forum Ağı</p>
 
-        &lt;/div&gt;
+        </div>
 
-      &lt;/div&gt;
+      </div>
 
 
 
@@ -134,19 +134,19 @@
 
     </div>
 
-  &lt;/header&gt;
+  </header>
 
 
 
-  &lt;!-- Bildirim Kutusu --&gt;
+  <!-- Bildirim Kutusu -->
 
-  &lt;div id=&quot;toast&quot; class=&quot;hidden fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl shadow-lg text-sm font-medium text-white max-w-sm&quot;&gt;&lt;/div&gt;
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl shadow-lg text-sm font-medium text-white max-w-sm"></div>
 
 
 
-  &lt;!-- Ana İçerik --&gt;
+  <!-- Ana İçerik -->
 
-  &lt;main class=&quot;flex-1 max-w-6xl w-full mx-auto px-4 py-6&quot;&gt;
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
 
 
 
@@ -716,103 +716,103 @@
 
 
 
-  &lt;/main&gt;
+  </main>
 
 
 
-  &lt;!-- Alt Bilgi --&gt;
+  <!-- Alt Bilgi -->
 
-  &lt;footer class=&quot;border-t border-slate-200 bg-white py-4 text-center text-xs text-slate-500&quot;&gt;
+  <footer class="border-t border-slate-200 bg-white py-4 text-center text-xs text-slate-500">
 
     Zeytinburnu Mehmet İhsan Mermerci Turizm Mesleki ve Teknik Anadolu Lisesi · 1994 Mezun Ağı
 
-  &lt;/footer&gt;
+  </footer>
 
 
 
-  &lt;!-- MODAL: Mezun Profil Detayı --&gt;
+  <!-- MODAL: Mezun Profil Detayı -->
 
-  &lt;div id=&quot;profile-modal&quot; class=&quot;hidden fixed inset-0 z-40 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4&quot; onclick=&quot;if(event.target===this) closeModal(&#39;profile-modal&#39;)&quot;&gt;
+  <div id="profile-modal" class="hidden fixed inset-0 z-40 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeModal(&#39;profile-modal&#39;)">
 
-    &lt;div id=&quot;profile-modal-content&quot; class=&quot;bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto&quot;&gt;&lt;/div&gt;
+    <div id="profile-modal-content" class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto"></div>
 
-  &lt;/div&gt;
-
-
-
-  &lt;!-- MODAL: Yeni Forum Konusu --&gt;
-
-  &lt;div id=&quot;new-topic-modal&quot; class=&quot;hidden fixed inset-0 z-40 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4&quot; onclick=&quot;if(event.target===this) closeModal(&#39;new-topic-modal&#39;)&quot;&gt;
-
-    &lt;div class=&quot;bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl&quot;&gt;
-
-      &lt;div class=&quot;flex items-center justify-between mb-4&quot;&gt;
-
-        &lt;h3 class=&quot;text-lg font-bold text-slate-900&quot;&gt;Yeni Forum Konusu&lt;/h3&gt;
-
-        &lt;button onclick=&quot;closeModal(&#39;new-topic-modal&#39;)&quot; class=&quot;text-slate-400 hover:text-slate-600 text-xl&quot;&gt;&amp;times;&lt;/button&gt;
-
-      &lt;/div&gt;
-
-      &lt;form onsubmit=&quot;handleCreateTopic(event)&quot; class=&quot;space-y-4&quot;&gt;
-
-        &lt;div&gt;
-
-          &lt;label class=&quot;block text-sm font-medium text-slate-700 mb-1&quot;&gt;Başlık *&lt;/label&gt;
-
-          &lt;input type=&quot;text&quot; id=&quot;topic-title&quot; required placeholder=&quot;Örn: İstanbul&#39;da yaz sezonu mutfak ekibi arıyoruz&quot; class=&quot;w-full px-3 py-2 rounded-xl border border-slate-300 text-sm&quot; /&gt;
-
-        &lt;/div&gt;
-
-        &lt;div class=&quot;grid grid-cols-1 sm:grid-cols-2 gap-3&quot;&gt;
-
-          &lt;div&gt;
-
-            &lt;label class=&quot;block text-sm font-medium text-slate-700 mb-1&quot;&gt;Bölüm (Opsiyonel)&lt;/label&gt;
-
-            &lt;select id=&quot;topic-dept&quot; onchange=&quot;populateBranchSelect(&#39;topic-dept&#39;, &#39;topic-branch&#39;, true)&quot; class=&quot;w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white&quot;&gt;&lt;/select&gt;
-
-          &lt;/div&gt;
-
-          &lt;div&gt;
-
-            &lt;label class=&quot;block text-sm font-medium text-slate-700 mb-1&quot;&gt;Alan / Dal (Opsiyonel)&lt;/label&gt;
-
-            &lt;select id=&quot;topic-branch&quot; class=&quot;w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white&quot;&gt;&lt;/select&gt;
-
-          &lt;/div&gt;
-
-        &lt;/div&gt;
-
-        &lt;div&gt;
-
-          &lt;label class=&quot;block text-sm font-medium text-slate-700 mb-1&quot;&gt;İçerik *&lt;/label&gt;
-
-          &lt;textarea id=&quot;topic-content&quot; rows=&quot;4&quot; required placeholder=&quot;Detayları yazın...&quot; class=&quot;w-full px-3 py-2 rounded-xl border border-slate-300 text-sm&quot;&gt;&lt;/textarea&gt;
-
-        &lt;/div&gt;
-
-        &lt;button type=&quot;submit&quot; class=&quot;w-full py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-semibold&quot;&gt;Konuyu Yayınla&lt;/button&gt;
-
-      &lt;/form&gt;
-
-    &lt;/div&gt;
-
-  &lt;/div&gt;
+  </div>
 
 
 
-  &lt;!-- MODAL: Forum Konu Detayı ve Yorumlar --&gt;
+  <!-- MODAL: Yeni Forum Konusu -->
 
-  &lt;div id=&quot;topic-detail-modal&quot; class=&quot;hidden fixed inset-0 z-40 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4&quot; onclick=&quot;if(event.target===this) closeModal(&#39;topic-detail-modal&#39;)&quot;&gt;
+  <div id="new-topic-modal" class="hidden fixed inset-0 z-40 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeModal(&#39;new-topic-modal&#39;)">
 
-    &lt;div id=&quot;topic-detail-content&quot; class=&quot;bg-white rounded-2xl max-w-2xl w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto&quot;&gt;&lt;/div&gt;
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl">
 
-  &lt;/div&gt;
+      <div class="flex items-center justify-between mb-4">
+
+        <h3 class="text-lg font-bold text-slate-900">Yeni Forum Konusu</h3>
+
+        <button onclick="closeModal(&#39;new-topic-modal&#39;)" class="text-slate-400 hover:text-slate-600 text-xl">&times;</button>
+
+      </div>
+
+      <form onsubmit="handleCreateTopic(event)" class="space-y-4">
+
+        <div>
+
+          <label class="block text-sm font-medium text-slate-700 mb-1">Başlık *</label>
+
+          <input type="text" id="topic-title" required placeholder="Örn: İstanbul&#39;da yaz sezonu mutfak ekibi arıyoruz" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+
+          <div>
+
+            <label class="block text-sm font-medium text-slate-700 mb-1">Bölüm (Opsiyonel)</label>
+
+            <select id="topic-dept" onchange="populateBranchSelect(&#39;topic-dept&#39;, &#39;topic-branch&#39;, true)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white"></select>
+
+          </div>
+
+          <div>
+
+            <label class="block text-sm font-medium text-slate-700 mb-1">Alan / Dal (Opsiyonel)</label>
+
+            <select id="topic-branch" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white"></select>
+
+          </div>
+
+        </div>
+
+        <div>
+
+          <label class="block text-sm font-medium text-slate-700 mb-1">İçerik *</label>
+
+          <textarea id="topic-content" rows="4" required placeholder="Detayları yazın..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+
+        </div>
+
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-semibold">Konuyu Yayınla</button>
+
+      </form>
+
+    </div>
+
+  </div>
 
 
 
-  &lt;script&gt;
+  <!-- MODAL: Forum Konu Detayı ve Yorumlar -->
+
+  <div id="topic-detail-modal" class="hidden fixed inset-0 z-40 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeModal(&#39;topic-detail-modal&#39;)">
+
+    <div id="topic-detail-content" class="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto"></div>
+
+  </div>
+
+
+
+  <script>
 
     let sb = null;
 
@@ -836,15 +836,15 @@
 
       return String(str)
 
-        .replace(/&amp;/g, &#39;&amp;amp;&#39;)
+        .replace(/&/g, &#39;&amp;&#39;)
 
-        .replace(/&lt;/g, &#39;&amp;lt;&#39;)
+        .replace(/</g, &#39;&lt;&#39;)
 
-        .replace(/&gt;/g, &#39;&amp;gt;&#39;)
+        .replace(/>/g, &#39;&gt;&#39;)
 
-        .replace(/&quot;/g, &#39;&amp;quot;&#39;)
+        .replace(/"/g, &#39;&quot;&#39;)
 
-        .replace(/&#39;/g, &#39;&amp;#39;&#39;);
+        .replace(/&#39;/g, &#39;&#39;&#39;);
 
     }
 
@@ -852,15 +852,15 @@
 
     function avatarHtml(p, sizeClass = &#39;w-11 h-11&#39;, textClass = &#39;text-sm&#39;) {
 
-      const initials = (p?.full_name || &#39;?&#39;).split(&#39; &#39;).map(w =&gt; w[0]).join(&#39;&#39;).slice(0, 2).toUpperCase();
+      const initials = (p?.full_name || &#39;?&#39;).split(&#39; &#39;).map(w => w[0]).join(&#39;&#39;).slice(0, 2).toUpperCase();
 
       if (p?.avatar_url) {
 
-        return `&lt;img src=&quot;${esc(p.avatar_url)}&quot; alt=&quot;${esc(p.full_name || &#39;Profil&#39;)}&quot; class=&quot;${sizeClass} rounded-xl object-cover border border-slate-200 shrink-0&quot; /&gt;`;
+        return `<img src="${esc(p.avatar_url)}" alt="${esc(p.full_name || &#39;Profil&#39;)}" class="${sizeClass} rounded-xl object-cover border border-slate-200 shrink-0" />`;
 
       }
 
-      return `&lt;div class=&quot;${sizeClass} rounded-xl bg-teal-50 text-teal-700 font-bold ${textClass} flex items-center justify-center shrink-0&quot;&gt;${esc(initials)}&lt;/div&gt;`;
+      return `<div class="${sizeClass} rounded-xl bg-teal-50 text-teal-700 font-bold ${textClass} flex items-center justify-center shrink-0">${esc(initials)}</div>`;
 
     }
 
@@ -876,13 +876,13 @@
 
       if (url) {
 
-        el.innerHTML = `&lt;img src=&quot;${esc(url)}&quot; alt=&quot;Profil&quot; class=&quot;w-full h-full object-cover&quot; /&gt;`;
+        el.innerHTML = `<img src="${esc(url)}" alt="Profil" class="w-full h-full object-cover" />`;
 
         if (removeBtn) removeBtn.classList.remove(&#39;hidden&#39;);
 
       } else {
 
-        const initials = (fullName || &#39;?&#39;).split(&#39; &#39;).map(w =&gt; w[0]).join(&#39;&#39;).slice(0, 2).toUpperCase();
+        const initials = (fullName || &#39;?&#39;).split(&#39; &#39;).map(w => w[0]).join(&#39;&#39;).slice(0, 2).toUpperCase();
 
         el.textContent = initials;
 
@@ -900,7 +900,7 @@
 
       if (!file || !currentUser) return;
 
-      if (file.size &gt; 2 * 1024 * 1024) {
+      if (file.size > 2 * 1024 * 1024) {
 
         e.target.value = &#39;&#39;;
 
@@ -976,7 +976,7 @@
 
       showToast(&#39;Profil fotoğrafınız güncellendi.&#39;);
 
-      setTimeout(() =&gt; statusEl.classList.add(&#39;hidden&#39;), 2500);
+      setTimeout(() => statusEl.classList.add(&#39;hidden&#39;), 2500);
 
     }
 
@@ -1012,7 +1012,7 @@
 
       el.classList.remove(&#39;hidden&#39;);
 
-      setTimeout(() =&gt; el.classList.add(&#39;hidden&#39;), 3500);
+      setTimeout(() => el.classList.add(&#39;hidden&#39;), 3500);
 
     }
 
@@ -1028,7 +1028,7 @@
 
     function getDeptName(id) {
 
-      return departments.find(d =&gt; d.id == id)?.name || &#39;Genel&#39;;
+      return departments.find(d => d.id == id)?.name || &#39;Genel&#39;;
 
     }
 
@@ -1036,7 +1036,7 @@
 
     function getBranchName(id) {
 
-      return branches.find(b =&gt; b.id == id)?.name || &#39;&#39;;
+      return branches.find(b => b.id == id)?.name || &#39;&#39;;
 
     }
 
@@ -1048,11 +1048,11 @@
 
       if (!el) return;
 
-      el.innerHTML = includeAll ? &#39;&lt;option value=&quot;&quot;&gt;Tüm Bölümler&lt;/option&gt;&#39; : &#39;&lt;option value=&quot;&quot;&gt;Bölüm Seçin&lt;/option&gt;&#39;;
+      el.innerHTML = includeAll ? &#39;<option value="">Tüm Bölümler</option>&#39; : &#39;<option value="">Bölüm Seçin</option>&#39;;
 
-      departments.forEach(d =&gt; {
+      departments.forEach(d => {
 
-        el.innerHTML += `&lt;option value=&quot;${d.id}&quot;&gt;${esc(d.name)}&lt;/option&gt;`;
+        el.innerHTML += `<option value="${d.id}">${esc(d.name)}</option>`;
 
       });
 
@@ -1068,13 +1068,13 @@
 
       if (!el) return;
 
-      el.innerHTML = includeAll ? &#39;&lt;option value=&quot;&quot;&gt;Tüm Alanlar&lt;/option&gt;&#39; : &#39;&lt;option value=&quot;&quot;&gt;Alan / Dal Seçin&lt;/option&gt;&#39;;
+      el.innerHTML = includeAll ? &#39;<option value="">Tüm Alanlar</option>&#39; : &#39;<option value="">Alan / Dal Seçin</option>&#39;;
 
-      const list = deptVal ? branches.filter(b =&gt; String(b.department_id) === String(deptVal)) : branches;
+      const list = deptVal ? branches.filter(b => String(b.department_id) === String(deptVal)) : branches;
 
-      list.forEach(b =&gt; {
+      list.forEach(b => {
 
-        el.innerHTML += `&lt;option value=&quot;${b.id}&quot;&gt;${esc(b.name)}&lt;/option&gt;`;
+        el.innerHTML += `<option value="${b.id}">${esc(b.name)}</option>`;
 
       });
 
@@ -1104,7 +1104,7 @@
 
         viewName = &#39;auth&#39;;
 
-      } else if (currentProfile &amp;&amp; !currentProfile.is_approved &amp;&amp; !currentProfile.is_admin &amp;&amp; viewName !== &#39;profile&#39;) {
+      } else if (currentProfile && !currentProfile.is_approved && !currentProfile.is_admin && viewName !== &#39;profile&#39;) {
 
         viewName = &#39;pending&#39;;
 
@@ -1112,7 +1112,7 @@
 
 
 
-      [&#39;auth&#39;, &#39;pending&#39;, &#39;directory&#39;, &#39;forum&#39;, &#39;profile&#39;, &#39;admin&#39;].forEach(v =&gt; {
+      [&#39;auth&#39;, &#39;pending&#39;, &#39;directory&#39;, &#39;forum&#39;, &#39;profile&#39;, &#39;admin&#39;].forEach(v => {
 
         document.getElementById(`view-${v}`).classList.toggle(&#39;hidden&#39;, v !== viewName);
 
@@ -1120,13 +1120,13 @@
 
 
 
-      document.querySelectorAll(&#39;.nav-btn&#39;).forEach(btn =&gt; {
+      document.querySelectorAll(&#39;.nav-btn&#39;).forEach(btn => {
 
         const active = btn.dataset.view === viewName;
 
         btn.classList.toggle(&#39;tab-active&#39;, active);
 
-        if (btn.id === &#39;admin-nav-btn&#39; &amp;&amp; !active) {
+        if (btn.id === &#39;admin-nav-btn&#39; && !active) {
 
           btn.classList.add(&#39;bg-amber-50&#39;, &#39;text-amber-700&#39;);
 
@@ -1232,7 +1232,7 @@
 
         switchView(&#39;profile&#39;);
 
-      } else if (!currentProfile.is_approved &amp;&amp; !currentProfile.is_admin) {
+      } else if (!currentProfile.is_approved && !currentProfile.is_admin) {
 
         switchView(&#39;pending&#39;);
 
@@ -1488,13 +1488,13 @@
 
 
 
-      const filtered = allProfiles.filter(p =&gt; {
+      const filtered = allProfiles.filter(p => {
 
-        if (dept &amp;&amp; String(p.department_id) !== String(dept)) return false;
+        if (dept && String(p.department_id) !== String(dept)) return false;
 
-        if (branch &amp;&amp; String(p.branch_id) !== String(branch)) return false;
+        if (branch && String(p.branch_id) !== String(branch)) return false;
 
-        if (year &amp;&amp; String(p.graduation_year) !== String(year)) return false;
+        if (year && String(p.graduation_year) !== String(year)) return false;
 
         if (q) {
 
@@ -1518,7 +1518,7 @@
 
       if (filtered.length === 0) {
 
-        grid.innerHTML = `&lt;div class=&quot;col-span-full bg-white rounded-2xl border border-slate-200 p-10 text-center text-sm text-slate-500&quot;&gt;Aramanıza uygun onaylı mezun bulunamadı.&lt;/div&gt;`;
+        grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-10 text-center text-sm text-slate-500">Aramanıza uygun onaylı mezun bulunamadı.</div>`;
 
         return;
 
@@ -1526,43 +1526,43 @@
 
 
 
-      grid.innerHTML = filtered.map(p =&gt; {
+      grid.innerHTML = filtered.map(p => {
 
         return `
 
-          &lt;div onclick=&quot;openProfileModal(&#39;${p.id}&#39;)&quot; class=&quot;bg-white rounded-2xl border border-slate-200 p-5 hover:border-teal-400 hover:shadow-md transition cursor-pointer flex flex-col gap-3&quot;&gt;
+          <div onclick="openProfileModal(&#39;${p.id}&#39;)" class="bg-white rounded-2xl border border-slate-200 p-5 hover:border-teal-400 hover:shadow-md transition cursor-pointer flex flex-col gap-3">
 
-            &lt;div class=&quot;flex items-start justify-between gap-3&quot;&gt;
+            <div class="flex items-start justify-between gap-3">
 
-              &lt;div class=&quot;flex items-center gap-3&quot;&gt;
+              <div class="flex items-center gap-3">
 
                 ${avatarHtml(p, &#39;w-12 h-12&#39;, &#39;text-sm&#39;)}
 
-                &lt;div&gt;
+                <div>
 
-                  &lt;h3 class=&quot;font-bold text-slate-900 text-sm&quot;&gt;${esc(p.full_name)}&lt;/h3&gt;
+                  <h3 class="font-bold text-slate-900 text-sm">${esc(p.full_name)}</h3>
 
-                  &lt;p class=&quot;text-xs text-slate-500&quot;&gt;${esc(p.job_title || &#39;Mezun&#39;)}${p.company ? &#39; · &#39; + esc(p.company) : &#39;&#39;}&lt;/p&gt;
+                  <p class="text-xs text-slate-500">${esc(p.job_title || &#39;Mezun&#39;)}${p.company ? &#39; · &#39; + esc(p.company) : &#39;&#39;}</p>
 
-                &lt;/div&gt;
+                </div>
 
-              &lt;/div&gt;
+              </div>
 
-              &lt;span class=&quot;px-2 py-0.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold shrink-0&quot;&gt;${esc(p.graduation_year)}&lt;/span&gt;
+              <span class="px-2 py-0.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold shrink-0">${esc(p.graduation_year)}</span>
 
-            &lt;/div&gt;
+            </div>
 
-            &lt;div class=&quot;flex flex-wrap gap-1.5&quot;&gt;
+            <div class="flex flex-wrap gap-1.5">
 
-              &lt;span class=&quot;px-2 py-0.5 rounded-md bg-teal-50 text-teal-700 text-xs font-medium&quot;&gt;${esc(getDeptName(p.department_id))}&lt;/span&gt;
+              <span class="px-2 py-0.5 rounded-md bg-teal-50 text-teal-700 text-xs font-medium">${esc(getDeptName(p.department_id))}</span>
 
-              ${p.branch_id ? `&lt;span class=&quot;px-2 py-0.5 rounded-md bg-sky-50 text-sky-700 text-xs font-medium&quot;&gt;${esc(getBranchName(p.branch_id))}&lt;/span&gt;` : &#39;&#39;}
+              ${p.branch_id ? `<span class="px-2 py-0.5 rounded-md bg-sky-50 text-sky-700 text-xs font-medium">${esc(getBranchName(p.branch_id))}</span>` : &#39;&#39;}
 
-            &lt;/div&gt;
+            </div>
 
-            ${p.city ? `&lt;p class=&quot;text-xs text-slate-500&quot;&gt;📍 ${esc(p.city)}&lt;/p&gt;` : &#39;&#39;}
+            ${p.city ? `<p class="text-xs text-slate-500">📍 ${esc(p.city)}</p>` : &#39;&#39;}
 
-          &lt;/div&gt;
+          </div>
 
         `;
 
@@ -1574,7 +1574,7 @@
 
     function openProfileModal(id) {
 
-      const p = allProfiles.find(x =&gt; x.id === id);
+      const p = allProfiles.find(x => x.id === id);
 
       if (!p) return;
 
@@ -1586,61 +1586,61 @@
 
       document.getElementById(&#39;profile-modal-content&#39;).innerHTML = `
 
-        &lt;div class=&quot;flex items-start justify-between gap-3 mb-4&quot;&gt;
+        <div class="flex items-start justify-between gap-3 mb-4">
 
-          &lt;div class=&quot;flex items-center gap-3&quot;&gt;
+          <div class="flex items-center gap-3">
 
             ${avatarHtml(p, &#39;w-16 h-16&#39;, &#39;text-xl&#39;)}
 
-            &lt;div&gt;
+            <div>
 
-              &lt;h3 class=&quot;text-xl font-bold text-slate-900&quot;&gt;${esc(p.full_name)}&lt;/h3&gt;
+              <h3 class="text-xl font-bold text-slate-900">${esc(p.full_name)}</h3>
 
-              &lt;p class=&quot;text-sm text-slate-600&quot;&gt;${esc(p.job_title || &#39;Mezun&#39;)}${p.company ? &#39; · &#39; + esc(p.company) : &#39;&#39;}&lt;/p&gt;
+              <p class="text-sm text-slate-600">${esc(p.job_title || &#39;Mezun&#39;)}${p.company ? &#39; · &#39; + esc(p.company) : &#39;&#39;}</p>
 
-            &lt;/div&gt;
+            </div>
 
-          &lt;/div&gt;
+          </div>
 
-          &lt;button onclick=&quot;closeModal(&#39;profile-modal&#39;)&quot; class=&quot;text-slate-400 hover:text-slate-600 text-2xl leading-none&quot;&gt;&amp;times;&lt;/button&gt;
+          <button onclick="closeModal(&#39;profile-modal&#39;)" class="text-slate-400 hover:text-slate-600 text-2xl leading-none">&times;</button>
 
-        &lt;/div&gt;
-
-
-
-        &lt;div class=&quot;flex flex-wrap gap-2 mb-4&quot;&gt;
-
-          &lt;span class=&quot;px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold&quot;&gt;${esc(p.graduation_year)} Mezunu&lt;/span&gt;
-
-          &lt;span class=&quot;px-2.5 py-1 rounded-lg bg-teal-50 text-teal-700 text-xs font-semibold&quot;&gt;${esc(getDeptName(p.department_id))}&lt;/span&gt;
-
-          ${p.branch_id ? `&lt;span class=&quot;px-2.5 py-1 rounded-lg bg-sky-50 text-sky-700 text-xs font-semibold&quot;&gt;${esc(getBranchName(p.branch_id))}&lt;/span&gt;` : &#39;&#39;}
-
-          ${p.city ? `&lt;span class=&quot;px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 text-xs font-semibold&quot;&gt;📍 ${esc(p.city)}&lt;/span&gt;` : &#39;&#39;}
-
-        &lt;/div&gt;
+        </div>
 
 
 
-        ${p.bio ? `&lt;div class=&quot;bg-slate-50 rounded-xl p-4 text-sm text-slate-700 leading-relaxed mb-4&quot;&gt;${esc(p.bio)}&lt;/div&gt;` : &#39;&#39;}
+        <div class="flex flex-wrap gap-2 mb-4">
+
+          <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">${esc(p.graduation_year)} Mezunu</span>
+
+          <span class="px-2.5 py-1 rounded-lg bg-teal-50 text-teal-700 text-xs font-semibold">${esc(getDeptName(p.department_id))}</span>
+
+          ${p.branch_id ? `<span class="px-2.5 py-1 rounded-lg bg-sky-50 text-sky-700 text-xs font-semibold">${esc(getBranchName(p.branch_id))}</span>` : &#39;&#39;}
+
+          ${p.city ? `<span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 text-xs font-semibold">📍 ${esc(p.city)}</span>` : &#39;&#39;}
+
+        </div>
 
 
 
-        &lt;div class=&quot;border-t border-slate-200 pt-4 space-y-2 text-sm&quot;&gt;
+        ${p.bio ? `<div class="bg-slate-50 rounded-xl p-4 text-sm text-slate-700 leading-relaxed mb-4">${esc(p.bio)}</div>` : &#39;&#39;}
 
-          &lt;h4 class=&quot;text-xs font-bold text-slate-400 uppercase tracking-wide mb-2&quot;&gt;İletişim Bilgileri&lt;/h4&gt;
+
+
+        <div class="border-t border-slate-200 pt-4 space-y-2 text-sm">
+
+          <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wide mb-2">İletişim Bilgileri</h4>
 
           ${canSeeContact ? `
 
-            ${p.contact_phone ? `&lt;p&gt;&lt;span class=&quot;text-slate-500&quot;&gt;İletişim Telefonu:&lt;/span&gt; &lt;a class=&quot;text-teal-700 font-medium&quot; href=&quot;tel:${esc(p.contact_phone)}&quot;&gt;${esc(p.contact_phone)}&lt;/a&gt;&lt;/p&gt;` : &#39;&#39;}
+            ${p.contact_phone ? `<p><span class="text-slate-500">İletişim Telefonu:</span> <a class="text-teal-700 font-medium" href="tel:${esc(p.contact_phone)}">${esc(p.contact_phone)}</a></p>` : &#39;&#39;}
 
-            ${p.contact_email ? `&lt;p&gt;&lt;span class=&quot;text-slate-500&quot;&gt;E-posta:&lt;/span&gt; &lt;a class=&quot;text-teal-700 font-medium&quot; href=&quot;mailto:${esc(p.contact_email)}&quot;&gt;${esc(p.contact_email)}&lt;/a&gt;&lt;/p&gt;` : &#39;&#39;}
+            ${p.contact_email ? `<p><span class="text-slate-500">E-posta:</span> <a class="text-teal-700 font-medium" href="mailto:${esc(p.contact_email)}">${esc(p.contact_email)}</a></p>` : &#39;&#39;}
 
-          ` : `&lt;p class=&quot;text-xs text-slate-500&quot;&gt;Bu mezun iletişim bilgilerini gizlemeyi tercih etmiş.&lt;/p&gt;`}
+          ` : `<p class="text-xs text-slate-500">Bu mezun iletişim bilgilerini gizlemeyi tercih etmiş.</p>`}
 
-          ${canSeePrivatePhone &amp;&amp; p.phone ? `&lt;p class=&quot;text-xs text-amber-700 bg-amber-50 px-3 py-2 rounded-lg&quot;&gt;Kayıt Telefonu (Gizli): ${esc(p.phone)}&lt;/p&gt;` : &#39;&#39;}
+          ${canSeePrivatePhone && p.phone ? `<p class="text-xs text-amber-700 bg-amber-50 px-3 py-2 rounded-lg">Kayıt Telefonu (Gizli): ${esc(p.phone)}</p>` : &#39;&#39;}
 
-        &lt;/div&gt;
+        </div>
 
       `;
 
@@ -1680,11 +1680,11 @@
 
 
 
-      const filtered = allTopics.filter(t =&gt; {
+      const filtered = allTopics.filter(t => {
 
-        if (dept &amp;&amp; String(t.department_id) !== String(dept)) return false;
+        if (dept && String(t.department_id) !== String(dept)) return false;
 
-        if (branch &amp;&amp; String(t.branch_id) !== String(branch)) return false;
+        if (branch && String(t.branch_id) !== String(branch)) return false;
 
         return true;
 
@@ -1696,7 +1696,7 @@
 
       if (filtered.length === 0) {
 
-        list.innerHTML = `&lt;div class=&quot;bg-white rounded-2xl border border-slate-200 p-10 text-center text-sm text-slate-500&quot;&gt;Bu kategoride henüz konu açılmamış. İlk konuyu siz açabilirsiniz!&lt;/div&gt;`;
+        list.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-10 text-center text-sm text-slate-500">Bu kategoride henüz konu açılmamış. İlk konuyu siz açabilirsiniz!</div>`;
 
         return;
 
@@ -1704,7 +1704,7 @@
 
 
 
-      list.innerHTML = filtered.map(t =&gt; {
+      list.innerHTML = filtered.map(t => {
 
         const replyCount = t.forum_replies?.[0]?.count || 0;
 
@@ -1712,39 +1712,39 @@
 
         return `
 
-          &lt;div onclick=&quot;openTopicDetail(${t.id})&quot; class=&quot;bg-white rounded-2xl border border-slate-200 p-5 hover:border-teal-400 hover:shadow-md transition cursor-pointer&quot;&gt;
+          <div onclick="openTopicDetail(${t.id})" class="bg-white rounded-2xl border border-slate-200 p-5 hover:border-teal-400 hover:shadow-md transition cursor-pointer">
 
-            &lt;div class=&quot;flex items-start justify-between gap-3&quot;&gt;
+            <div class="flex items-start justify-between gap-3">
 
-              &lt;div&gt;
+              <div>
 
-                &lt;div class=&quot;flex flex-wrap gap-1.5 mb-2&quot;&gt;
+                <div class="flex flex-wrap gap-1.5 mb-2">
 
-                  &lt;span class=&quot;px-2 py-0.5 rounded-md bg-teal-50 text-teal-700 text-xs font-medium&quot;&gt;${esc(t.department_id ? getDeptName(t.department_id) : &#39;Genel&#39;)}&lt;/span&gt;
+                  <span class="px-2 py-0.5 rounded-md bg-teal-50 text-teal-700 text-xs font-medium">${esc(t.department_id ? getDeptName(t.department_id) : &#39;Genel&#39;)}</span>
 
-                  ${t.branch_id ? `&lt;span class=&quot;px-2 py-0.5 rounded-md bg-sky-50 text-sky-700 text-xs font-medium&quot;&gt;${esc(getBranchName(t.branch_id))}&lt;/span&gt;` : &#39;&#39;}
+                  ${t.branch_id ? `<span class="px-2 py-0.5 rounded-md bg-sky-50 text-sky-700 text-xs font-medium">${esc(getBranchName(t.branch_id))}</span>` : &#39;&#39;}
 
-                &lt;/div&gt;
+                </div>
 
-                &lt;h3 class=&quot;font-bold text-slate-900 text-base&quot;&gt;${esc(t.title)}&lt;/h3&gt;
+                <h3 class="font-bold text-slate-900 text-base">${esc(t.title)}</h3>
 
-                &lt;p class=&quot;text-sm text-slate-600 line-clamp-2 mt-1&quot;&gt;${esc(t.content)}&lt;/p&gt;
+                <p class="text-sm text-slate-600 line-clamp-2 mt-1">${esc(t.content)}</p>
 
-              &lt;/div&gt;
+              </div>
 
-              &lt;span class=&quot;px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-semibold shrink-0&quot;&gt;💬 ${replyCount}&lt;/span&gt;
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-semibold shrink-0">💬 ${replyCount}</span>
 
-            &lt;/div&gt;
+            </div>
 
-            &lt;div class=&quot;mt-3 pt-3 border-t border-slate-100 text-xs text-slate-500 flex justify-between&quot;&gt;
+            <div class="mt-3 pt-3 border-t border-slate-100 text-xs text-slate-500 flex justify-between">
 
-              &lt;span&gt;${esc(t.profiles?.full_name || &#39;Mezun&#39;)} (${esc(t.profiles?.graduation_year || &#39;&#39;)})&lt;/span&gt;
+              <span>${esc(t.profiles?.full_name || &#39;Mezun&#39;)} (${esc(t.profiles?.graduation_year || &#39;&#39;)})</span>
 
-              &lt;span&gt;${dateStr}&lt;/span&gt;
+              <span>${dateStr}</span>
 
-            &lt;/div&gt;
+            </div>
 
-          &lt;/div&gt;
+          </div>
 
         `;
 
@@ -1802,7 +1802,7 @@
 
     async function openTopicDetail(topicId) {
 
-      const topic = allTopics.find(t =&gt; t.id === topicId);
+      const topic = allTopics.find(t => t.id === topicId);
 
       if (!topic) return;
 
@@ -1826,75 +1826,75 @@
 
       document.getElementById(&#39;topic-detail-content&#39;).innerHTML = `
 
-        &lt;div class=&quot;flex items-start justify-between gap-3 mb-3&quot;&gt;
+        <div class="flex items-start justify-between gap-3 mb-3">
 
-          &lt;div&gt;
+          <div>
 
-            &lt;div class=&quot;flex flex-wrap gap-1.5 mb-2&quot;&gt;
+            <div class="flex flex-wrap gap-1.5 mb-2">
 
-              &lt;span class=&quot;px-2 py-0.5 rounded-md bg-teal-50 text-teal-700 text-xs font-medium&quot;&gt;${esc(topic.department_id ? getDeptName(topic.department_id) : &#39;Genel&#39;)}&lt;/span&gt;
+              <span class="px-2 py-0.5 rounded-md bg-teal-50 text-teal-700 text-xs font-medium">${esc(topic.department_id ? getDeptName(topic.department_id) : &#39;Genel&#39;)}</span>
 
-              ${topic.branch_id ? `&lt;span class=&quot;px-2 py-0.5 rounded-md bg-sky-50 text-sky-700 text-xs font-medium&quot;&gt;${esc(getBranchName(topic.branch_id))}&lt;/span&gt;` : &#39;&#39;}
+              ${topic.branch_id ? `<span class="px-2 py-0.5 rounded-md bg-sky-50 text-sky-700 text-xs font-medium">${esc(getBranchName(topic.branch_id))}</span>` : &#39;&#39;}
 
-            &lt;/div&gt;
+            </div>
 
-            &lt;h3 class=&quot;text-xl font-bold text-slate-900&quot;&gt;${esc(topic.title)}&lt;/h3&gt;
+            <h3 class="text-xl font-bold text-slate-900">${esc(topic.title)}</h3>
 
-            &lt;p class=&quot;text-xs text-slate-500 mt-1&quot;&gt;${esc(topic.profiles?.full_name || &#39;Mezun&#39;)} (${esc(topic.profiles?.graduation_year || &#39;&#39;)}) · ${new Date(topic.created_at).toLocaleString(&#39;tr-TR&#39;)}&lt;/p&gt;
+            <p class="text-xs text-slate-500 mt-1">${esc(topic.profiles?.full_name || &#39;Mezun&#39;)} (${esc(topic.profiles?.graduation_year || &#39;&#39;)}) · ${new Date(topic.created_at).toLocaleString(&#39;tr-TR&#39;)}</p>
 
-          &lt;/div&gt;
+          </div>
 
-          &lt;button onclick=&quot;closeModal(&#39;topic-detail-modal&#39;)&quot; class=&quot;text-slate-400 hover:text-slate-600 text-2xl leading-none&quot;&gt;&amp;times;&lt;/button&gt;
+          <button onclick="closeModal(&#39;topic-detail-modal&#39;)" class="text-slate-400 hover:text-slate-600 text-2xl leading-none">&times;</button>
 
-        &lt;/div&gt;
-
-
-
-        &lt;div class=&quot;bg-slate-50 rounded-xl p-4 text-sm text-slate-800 whitespace-pre-line leading-relaxed mb-4&quot;&gt;${esc(topic.content)}&lt;/div&gt;
+        </div>
 
 
 
-        ${canDeleteTopic ? `&lt;button onclick=&quot;deleteTopic(${topic.id})&quot; class=&quot;mb-4 text-xs text-rose-600 hover:underline font-medium&quot;&gt;Bu konuyu sil&lt;/button&gt;` : &#39;&#39;}
+        <div class="bg-slate-50 rounded-xl p-4 text-sm text-slate-800 whitespace-pre-line leading-relaxed mb-4">${esc(topic.content)}</div>
 
 
 
-        &lt;div class=&quot;border-t border-slate-200 pt-4 space-y-3&quot;&gt;
+        ${canDeleteTopic ? `<button onclick="deleteTopic(${topic.id})" class="mb-4 text-xs text-rose-600 hover:underline font-medium">Bu konuyu sil</button>` : &#39;&#39;}
 
-          &lt;h4 class=&quot;text-xs font-bold text-slate-400 uppercase tracking-wide&quot;&gt;Yorumlar (${(replies || []).length})&lt;/h4&gt;
 
-          &lt;div class=&quot;space-y-2.5&quot;&gt;
 
-            ${(replies || []).length === 0 ? `&lt;p class=&quot;text-xs text-slate-400&quot;&gt;Henüz yorum yok. İlk yanıtı siz yazın.&lt;/p&gt;` : (replies || []).map(r =&gt; `
+        <div class="border-t border-slate-200 pt-4 space-y-3">
 
-              &lt;div class=&quot;bg-white border border-slate-200 rounded-xl p-3&quot;&gt;
+          <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wide">Yorumlar (${(replies || []).length})</h4>
 
-                &lt;div class=&quot;flex justify-between items-center text-xs text-slate-500 mb-1&quot;&gt;
+          <div class="space-y-2.5">
 
-                  &lt;span class=&quot;font-semibold text-slate-700&quot;&gt;${esc(r.profiles?.full_name || &#39;Mezun&#39;)} (${esc(r.profiles?.graduation_year || &#39;&#39;)})&lt;/span&gt;
+            ${(replies || []).length === 0 ? `<p class="text-xs text-slate-400">Henüz yorum yok. İlk yanıtı siz yazın.</p>` : (replies || []).map(r => `
 
-                  &lt;span&gt;${new Date(r.created_at).toLocaleString(&#39;tr-TR&#39;)}&lt;/span&gt;
+              <div class="bg-white border border-slate-200 rounded-xl p-3">
 
-                &lt;/div&gt;
+                <div class="flex justify-between items-center text-xs text-slate-500 mb-1">
 
-                &lt;p class=&quot;text-sm text-slate-700 whitespace-pre-line&quot;&gt;${esc(r.content)}&lt;/p&gt;
+                  <span class="font-semibold text-slate-700">${esc(r.profiles?.full_name || &#39;Mezun&#39;)} (${esc(r.profiles?.graduation_year || &#39;&#39;)})</span>
 
-              &lt;/div&gt;
+                  <span>${new Date(r.created_at).toLocaleString(&#39;tr-TR&#39;)}</span>
+
+                </div>
+
+                <p class="text-sm text-slate-700 whitespace-pre-line">${esc(r.content)}</p>
+
+              </div>
 
             `).join(&#39;&#39;)}
 
-          &lt;/div&gt;
+          </div>
 
 
 
-          &lt;form onsubmit=&quot;handleReply(event, ${topic.id})&quot; class=&quot;pt-2 flex flex-col sm:flex-row gap-2&quot;&gt;
+          <form onsubmit="handleReply(event, ${topic.id})" class="pt-2 flex flex-col sm:flex-row gap-2">
 
-            &lt;input id=&quot;reply-input&quot; required placeholder=&quot;Yorumunuzu yazın...&quot; class=&quot;flex-1 px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-teal-500 outline-none&quot; /&gt;
+            <input id="reply-input" required placeholder="Yorumunuzu yazın..." class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-teal-500 outline-none" />
 
-            &lt;button type=&quot;submit&quot; class=&quot;px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-semibold&quot;&gt;Gönder&lt;/button&gt;
+            <button type="submit" class="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-semibold">Gönder</button>
 
-          &lt;/form&gt;
+          </form>
 
-        &lt;/div&gt;
+        </div>
 
       `;
 
@@ -1962,7 +1962,7 @@
 
       const badge = document.getElementById(&#39;pending-badge&#39;);
 
-      if (count &amp;&amp; count &gt; 0) {
+      if (count && count > 0) {
 
         badge.textContent = count;
 
@@ -1992,9 +1992,9 @@
 
       if (error) return showToast(&#39;Liste yüklenemedi: &#39; + error.message, &#39;error&#39;);
 
-      const pending = (data || []).filter(p =&gt; !p.is_approved);
+      const pending = (data || []).filter(p => !p.is_approved);
 
-      const approved = (data || []).filter(p =&gt; p.is_approved);
+      const approved = (data || []).filter(p => p.is_approved);
 
 
 
@@ -2004,49 +2004,49 @@
 
       document.getElementById(&#39;admin-pending-list&#39;).innerHTML = pending.length === 0
 
-        ? `&lt;div class=&quot;bg-white rounded-2xl border border-slate-200 p-6 text-sm text-slate-500&quot;&gt;Şu an onay bekleyen yeni başvuru yok.&lt;/div&gt;`
+        ? `<div class="bg-white rounded-2xl border border-slate-200 p-6 text-sm text-slate-500">Şu an onay bekleyen yeni başvuru yok.</div>`
 
-        : pending.map(p =&gt; `
+        : pending.map(p => `
 
-          &lt;div class=&quot;bg-white rounded-2xl border border-amber-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm&quot;&gt;
+          <div class="bg-white rounded-2xl border border-amber-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
 
-            &lt;div class=&quot;text-sm space-y-1&quot;&gt;
+            <div class="text-sm space-y-1">
 
-              &lt;div class=&quot;font-bold text-slate-900&quot;&gt;${esc(p.full_name)} &lt;span class=&quot;text-xs font-semibold text-slate-500&quot;&gt;(${esc(p.graduation_year)} Mezunu)&lt;/span&gt;&lt;/div&gt;
+              <div class="font-bold text-slate-900">${esc(p.full_name)} <span class="text-xs font-semibold text-slate-500">(${esc(p.graduation_year)} Mezunu)</span></div>
 
-              &lt;div class=&quot;text-xs text-slate-600&quot;&gt;${esc(getDeptName(p.department_id))} · ${esc(getBranchName(p.branch_id))}&lt;/div&gt;
+              <div class="text-xs text-slate-600">${esc(getDeptName(p.department_id))} · ${esc(getBranchName(p.branch_id))}</div>
 
-              &lt;div class=&quot;text-xs text-slate-600&quot;&gt;Tel: &lt;strong&gt;${esc(p.phone || &#39;-&#39;)}&lt;/strong&gt; · Mail: &lt;strong&gt;${esc(p.contact_email || &#39;-&#39;)}&lt;/strong&gt;&lt;/div&gt;
+              <div class="text-xs text-slate-600">Tel: <strong>${esc(p.phone || &#39;-&#39;)}</strong> · Mail: <strong>${esc(p.contact_email || &#39;-&#39;)}</strong></div>
 
-              ${(p.job_title || p.company || p.city) ? `&lt;div class=&quot;text-xs text-slate-500&quot;&gt;${esc(p.job_title || &#39;&#39;)} ${esc(p.company || &#39;&#39;)} ${esc(p.city || &#39;&#39;)}&lt;/div&gt;` : &#39;&#39;}
+              ${(p.job_title || p.company || p.city) ? `<div class="text-xs text-slate-500">${esc(p.job_title || &#39;&#39;)} ${esc(p.company || &#39;&#39;)} ${esc(p.city || &#39;&#39;)}</div>` : &#39;&#39;}
 
-            &lt;/div&gt;
+            </div>
 
-            &lt;button onclick=&quot;setApproval(&#39;${p.id}&#39;, true)&quot; class=&quot;px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-semibold shrink-0 transition&quot;&gt;Onayla&lt;/button&gt;
+            <button onclick="setApproval(&#39;${p.id}&#39;, true)" class="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-semibold shrink-0 transition">Onayla</button>
 
-          &lt;/div&gt;
+          </div>
 
         `).join(&#39;&#39;);
 
 
 
-      document.getElementById(&#39;admin-approved-list&#39;).innerHTML = approved.map(p =&gt; `
+      document.getElementById(&#39;admin-approved-list&#39;).innerHTML = approved.map(p => `
 
-        &lt;div class=&quot;bg-white rounded-xl border border-slate-200 p-3 flex items-center justify-between gap-3&quot;&gt;
+        <div class="bg-white rounded-xl border border-slate-200 p-3 flex items-center justify-between gap-3">
 
-          &lt;div class=&quot;text-sm&quot;&gt;
+          <div class="text-sm">
 
-            &lt;span class=&quot;font-semibold text-slate-900&quot;&gt;${esc(p.full_name)}&lt;/span&gt;
+            <span class="font-semibold text-slate-900">${esc(p.full_name)}</span>
 
-            &lt;span class=&quot;text-xs text-slate-500 ml-1&quot;&gt;(${esc(p.graduation_year)} · ${esc(getBranchName(p.branch_id))})&lt;/span&gt;
+            <span class="text-xs text-slate-500 ml-1">(${esc(p.graduation_year)} · ${esc(getBranchName(p.branch_id))})</span>
 
-            ${p.is_admin ? `&lt;span class=&quot;ml-2 px-2 py-0.5 rounded bg-purple-100 text-purple-700 text-xs font-semibold&quot;&gt;Yönetici&lt;/span&gt;` : &#39;&#39;}
+            ${p.is_admin ? `<span class="ml-2 px-2 py-0.5 rounded bg-purple-100 text-purple-700 text-xs font-semibold">Yönetici</span>` : &#39;&#39;}
 
-          &lt;/div&gt;
+          </div>
 
-          ${!p.is_admin ? `&lt;button onclick=&quot;setApproval(&#39;${p.id}&#39;, false)&quot; class=&quot;px-3 py-1 rounded-lg bg-slate-100 hover:bg-rose-50 hover:text-rose-700 text-slate-600 text-xs font-medium transition&quot;&gt;Onayı Kaldır&lt;/button&gt;` : &#39;&#39;}
+          ${!p.is_admin ? `<button onclick="setApproval(&#39;${p.id}&#39;, false)" class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-rose-50 hover:text-rose-700 text-slate-600 text-xs font-medium transition">Onayı Kaldır</button>` : &#39;&#39;}
 
-        &lt;/div&gt;
+        </div>
 
       `).join(&#39;&#39;);
 
@@ -2100,8 +2100,8 @@
 
     init();
 
-  &lt;/script&gt;
+  </script>
 
-&lt;/body&gt;
+</body>
 
-&lt;/html&gt;
+</html>
